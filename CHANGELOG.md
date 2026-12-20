@@ -2,6 +2,18 @@
 
 All notable changes to this plugin are documented here.
 
+## 0.2.0
+
+- Tag presets for the site and for course categories: management pages, a preset menu and "Save these tags as a
+  preset" in the question editor. Presets of a deleted category are removed.
+- Events for created, updated and deleted presets.
+- Privacy provider for preset authorship and the defaults saved for new questions.
+- Upgrade repairs tables left by development builds: tables that lack fields are rebuilt and their rows copied; the
+  old copy is kept as `qtype_mediatag_old_<table>` until uninstall. Uninstalling also removes saved defaults.
+- Fixed: the defaults for minimum overlap, wrong-tag credit and false-positive penalty were not remembered for new
+  questions.
+- Fixed: new tag rows did not get their default colour and shape.
+
 ## 0.1.0
 
 - New question type with four interaction modes (range and tag, point events, ranges without tags, annotate, tag and

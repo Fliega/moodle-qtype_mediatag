@@ -30,6 +30,7 @@ $string['autoweight'] = 'Automatic share of the mark (%)';
 $string['autoweight_help'] = 'With hybrid grading, the share of the question mark given for placing the markers and choosing the tags. The rest is for the written observations and is graded by the teacher.
 
 For example, 70 means the automatic part is worth up to 70% of the mark; the teacher sees the suggested automatic mark in the manual grading screen and adds up to 30% for the observations.';
+$string['cachedef_presets'] = 'Tag presets of a site or course category';
 $string['captionsfile'] = 'Captions (WebVTT)';
 $string['captionsfile_help'] = 'Optional captions or transcript in WebVTT format (.vtt). Students see an interactive transcript next to the player: selecting a line moves the playhead to it. For video, the captions are also shown on the video.
 
@@ -63,11 +64,15 @@ $string['errornotags'] = 'This interaction mode needs at least one tag.';
 $string['errornotargets'] = 'Add at least one target event.';
 $string['errorpastend'] = 'This time is past the end of the media ({$a}).';
 $string['errorpercent'] = 'Enter a percentage between {$a->min} and {$a->max}.';
+$string['errorpresetnotags'] = 'Add at least one tag with a label.';
 $string['errorsettingnumber'] = 'Enter a number between {$a->min} and {$a->max}.';
 $string['errorstart'] = 'Enter the start as MM:SS.d or as seconds.';
 $string['errortoomanytags'] = 'A question can have at most {$a} tags.';
 $string['errorunknowntag'] = 'Tag {$a} has no label. Choose another tag or give tag {$a} a label.';
 $string['errorweight'] = 'The weight of a target must be more than 0.';
+$string['eventpresetcreated'] = 'Media annotation tag preset created';
+$string['eventpresetdeleted'] = 'Media annotation tag preset deleted';
+$string['eventpresetupdated'] = 'Media annotation tag preset updated';
 $string['fppenalty'] = 'False-positive penalty (%)';
 $string['fppenalty_help'] = 'What each marker that matches no target costs, as a percentage of the weight of an average target. This stops students from scattering markers across the whole recording.
 
@@ -131,6 +136,47 @@ $string['pluginname_link'] = 'question/type/mediatag';
 $string['pluginnameadding'] = 'Adding a media annotation question';
 $string['pluginnameediting'] = 'Editing a media annotation question';
 $string['pluginnamesummary'] = 'Students mark time ranges or points in an audio or video recording and tag them. Graded by temporal overlap, point proximity, K of N mastery or a mix of automatic and teacher grading.';
+$string['presetadd'] = 'Add tag preset';
+$string['presetapply'] = 'Apply preset';
+$string['presetchoose'] = 'Start from a tag preset';
+$string['presetchoose_help'] = 'Choose a preset and select "Apply preset" to replace the tags below with the tags of the preset. Nothing is saved until you save the question.
+
+Presets are copied into the question. Changing or deleting a preset later does not change questions that used it.
+
+Targets keep their tag numbers, so check the expected tag of each target after applying a preset.';
+$string['presetdeleteconfirm'] = 'Delete the tag preset "{$a}"? Questions that used it keep their tags.';
+$string['presetdeleted'] = 'Tag preset "{$a}" deleted.';
+$string['preseteditname'] = 'Edit tag preset "{$a}"';
+$string['presetname'] = 'Preset name';
+$string['presetname_help'] = 'A name teachers recognise in the preset menu of the question editor, for example "Phonetic errors" or "Clinical communication".';
+$string['presets'] = 'Media annotation tag presets';
+$string['presetsaveas'] = 'Save these tags as a preset';
+$string['presetsaveas_help'] = 'Enter a name to store the tags of this question as a preset when you save the question. Colleagues can then start their questions from the same tags.
+
+Leave empty to save only the question.';
+$string['presetsaved'] = 'Tag preset "{$a}" saved.';
+$string['presetsavein'] = 'Share the preset with';
+$string['presetsin'] = 'Media annotation tag presets: {$a}';
+$string['presetsintro'] = 'Tag sets that teachers can copy into media annotation questions. Presets stored for {$a} are offered in every question bank below it.';
+$string['presetsite'] = 'The whole site';
+$string['presetsnone'] = 'There are no tag presets here yet.';
+$string['presetssite'] = 'Media annotation tag presets (site)';
+$string['presettags'] = 'Tags';
+$string['presettagsintro'] = 'Each tag has a label, a colour and a shape. Students also see the tag number, which is the hotkey for tags 1 to 9.';
+$string['privacy:metadata:presets'] = 'Tag presets shared across the site or a course category.';
+$string['privacy:metadata:presets:name'] = 'Name of the preset.';
+$string['privacy:metadata:presets:timecreated'] = 'When the preset was created.';
+$string['privacy:metadata:presets:timemodified'] = 'When the preset was last changed.';
+$string['privacy:metadata:presets:usermodified'] = 'The user who last changed the preset.';
+$string['privacy:path:presets'] = 'Tag presets';
+$string['privacy:preference:defaultmark'] = 'The default mark last used for a new media annotation question.';
+$string['privacy:preference:fppenalty'] = 'The false-positive penalty last used for a new media annotation question.';
+$string['privacy:preference:gradingmethod'] = 'The grading method last used for a new media annotation question.';
+$string['privacy:preference:interactionmode'] = 'The interaction mode last used for a new media annotation question.';
+$string['privacy:preference:maxmarkers'] = 'The maximum number of markers last used for a new media annotation question.';
+$string['privacy:preference:penalty'] = 'The penalty for each incorrect try last used for a new media annotation question.';
+$string['privacy:preference:tagpartial'] = 'The wrong-tag credit last used for a new media annotation question.';
+$string['privacy:preference:tiouthreshold'] = 'The minimum overlap last used for a new media annotation question.';
 $string['requirenotes'] = 'Require an observation on every marker';
 $string['requirenotes_help'] = 'In "Annotate, tag and critique" mode, a response is only complete when every marker has a written observation.';
 $string['settingfppenalty_desc'] = 'Default penalty for each marker that matches no target, as a fraction of the average target weight (0 to 1).';
@@ -188,3 +234,6 @@ $string['tiouthreshold'] = 'Minimum overlap for a match (%)';
 $string['tiouthreshold_help'] = 'How much a student range must overlap a target, after grace buffers, to count as finding it. Overlap is the shared time divided by the combined time of both ranges (temporal intersection over union).
 
 With 50, one long highlight across the whole recording does not match any short target.';
+$string['upgradefieldsadded'] = 'Table {$a->table} was missing fields ({$a->fields}). They were added with their default values.';
+$string['upgradetablecreated'] = 'Table {$a} was missing and has been created.';
+$string['upgradetablerebuilt'] = 'Table {$a->table} was missing fields ({$a->fields}) from an earlier build. It was rebuilt and {$a->rows} records were copied into it. The old table is kept as {$a->legacy} until the plugin is uninstalled.';
