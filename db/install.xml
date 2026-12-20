@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="question/type/mediatag/db" VERSION="20261215" COMMENT="XMLDB file for Moodle question/type/mediatag (Fliega, GPL v3 or later)"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="qtype_mediatag_options" COMMENT="Playback rules, interaction mode and grading parameters of media annotation questions">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="questionid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Foreign key references question.id"/>
+        <FIELD NAME="mediatype" TYPE="char" LENGTH="10" NOTNULL="true" DEFAULT="audio" SEQUENCE="false" COMMENT="audio or video"/>
+        <FIELD NAME="interactionmode" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="range_tag" SEQUENCE="false" COMMENT="range_tag, point_spot, range_notags or range_critique"/>
+        <FIELD NAME="gradingmethod" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="t_iou" SEQUENCE="false" COMMENT="t_iou, proximity, k_of_n or hybrid"/>
+        <FIELD NAME="mediaduration" TYPE="number" LENGTH="12" NOTNULL="true" DEFAULT="0" SEQUENCE="false" DECIMALS="3" COMMENT="Length of the media in seconds"/>
+        <FIELD NAME="maxplays" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Maximum number of plays, 0 for unlimited"/>
+        <FIELD NAME="lockspeed" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="1 to keep playback at normal speed"/>
+        <FIELD NAME="noseekahead" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="1 to prevent seeking past the furthest point heard during the first play"/>
+        <FIELD NAME="showwaveform" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="1 to draw the amplitude waveform"/>
+        <FIELD NAME="showtranscript" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="1 to show the interactive transcript when captions exist"/>
+        <FIELD NAME="maxmarkers" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="20" SEQUENCE="false" COMMENT="Largest number of markers a student can place"/>
+        <FIELD NAME="requirenotes" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="1 to require an observation on every marker in critique mode"/>
+        <FIELD NAME="tiouthreshold" TYPE="number" LENGTH="5" NOTNULL="true" DEFAULT="0.5" SEQUENCE="false" DECIMALS="3" COMMENT="Minimum temporal IoU for a match"/>
+        <FIELD NAME="tiouscoring" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="proportional" SEQUENCE="false" COMMENT="proportional or full"/>
+        <FIELD NAME="strictwindow" TYPE="number" LENGTH="8" NOTNULL="true" DEFAULT="1" SEQUENCE="false" DECIMALS="3" COMMENT="Full-credit window for point events in seconds"/>
+        <FIELD NAME="maxwindow" TYPE="number" LENGTH="8" NOTNULL="true" DEFAULT="3" SEQUENCE="false" DECIMALS="3" COMMENT="Window after which point events earn nothing, in seconds"/>
+        <FIELD NAME="kofnrequired" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Targets required for full marks with K of N grading, 0 for all"/>
+        <FIELD NAME="tagpartial" TYPE="number" LENGTH="5" NOTNULL="true" DEFAULT="0.5" SEQUENCE="false" DECIMALS="3" COMMENT="Credit multiplier for a right placement with the wrong tag"/>
+        <FIELD NAME="fppenalty" TYPE="number" LENGTH="5" NOTNULL="true" DEFAULT="0.25" SEQUENCE="false" DECIMALS="3" COMMENT="Penalty per unmatched marker as a share of the average target weight"/>
+        <FIELD NAME="autoweight" TYPE="number" LENGTH="5" NOTNULL="true" DEFAULT="0.7" SEQUENCE="false" DECIMALS="3" COMMENT="Share of the mark for placement and tags with hybrid grading"/>
+        <FIELD NAME="waveform" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Precomputed amplitude peaks as a JSON array of integers 0 to 255"/>
+        <FIELD NAME="correctfeedback" TYPE="text" NOTNULL="true" SEQUENCE="false" COMMENT="Feedback shown for any correct response"/>
+        <FIELD NAME="correctfeedbackformat" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="partiallycorrectfeedback" TYPE="text" NOTNULL="true" SEQUENCE="false" COMMENT="Feedback shown for any partially correct response"/>
+        <FIELD NAME="partiallycorrectfeedbackformat" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="incorrectfeedback" TYPE="text" NOTNULL="true" SEQUENCE="false" COMMENT="Feedback shown for any incorrect response"/>
+        <FIELD NAME="incorrectfeedbackformat" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="shownumcorrect" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="1 to show the number of events identified in feedback"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="questionid" TYPE="foreign-unique" FIELDS="questionid" REFTABLE="question" REFFIELDS="id"/>
+      </KEYS>
+    </TABLE>
+    <TABLE NAME="qtype_mediatag_tags" COMMENT="Category tags students assign to their markers">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="questionid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Foreign key references question.id"/>
+        <FIELD NAME="tagno" TYPE="int" LENGTH="4" NOTNULL="true" SEQUENCE="false" COMMENT="1-based tag number, also the hotkey and the value stored in responses"/>
+        <FIELD NAME="label" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false" COMMENT="Tag label"/>
+        <FIELD NAME="colorhex" TYPE="char" LENGTH="7" NOTNULL="true" DEFAULT="#0072B2" SEQUENCE="false" COMMENT="Badge colour from the colour-blind safe palette"/>
+        <FIELD NAME="icon" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="circle" SEQUENCE="false" COMMENT="Badge shape"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="questionid" TYPE="foreign" FIELDS="questionid" REFTABLE="question" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="questionid-tagno" UNIQUE="true" FIELDS="questionid, tagno"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="qtype_mediatag_spans" COMMENT="Target events and distractors with timestamps, grace buffers, expected tags and feedback">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="questionid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Foreign key references question.id"/>
+        <FIELD NAME="spanno" TYPE="int" LENGTH="4" NOTNULL="true" SEQUENCE="false" COMMENT="1-based span number"/>
+        <FIELD NAME="spantype" TYPE="char" LENGTH="10" NOTNULL="true" DEFAULT="target" SEQUENCE="false" COMMENT="target or distractor"/>
+        <FIELD NAME="startsec" TYPE="number" LENGTH="12" NOTNULL="true" DEFAULT="0" SEQUENCE="false" DECIMALS="3" COMMENT="Start in seconds"/>
+        <FIELD NAME="endsec" TYPE="number" LENGTH="12" NOTNULL="true" DEFAULT="0" SEQUENCE="false" DECIMALS="3" COMMENT="End in seconds, equal to the start for point events"/>
+        <FIELD NAME="gracebuffer" TYPE="number" LENGTH="8" NOTNULL="true" DEFAULT="0" SEQUENCE="false" DECIMALS="3" COMMENT="Reaction-time grace on each boundary in seconds"/>
+        <FIELD NAME="tagno" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Expected tag number, 0 for any tag"/>
+        <FIELD NAME="weight" TYPE="number" LENGTH="8" NOTNULL="true" DEFAULT="1" SEQUENCE="false" DECIMALS="3" COMMENT="Relative weight of the target"/>
+        <FIELD NAME="feedback" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Plain-text feedback shown in review"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="questionid" TYPE="foreign" FIELDS="questionid" REFTABLE="question" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="questionid-spanno" UNIQUE="true" FIELDS="questionid, spanno"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="qtype_mediatag_presets" COMMENT="Reusable tag sets for the site or a course category">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="contextid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="System or course category context"/>
+        <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false" COMMENT="Preset name"/>
+        <FIELD NAME="tags" TYPE="text" NOTNULL="true" SEQUENCE="false" COMMENT="JSON list of tags with label, colorhex and icon"/>
+        <FIELD NAME="usermodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="User who last changed the preset"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="contextid" TYPE="foreign" FIELDS="contextid" REFTABLE="context" REFFIELDS="id"/>
+        <KEY NAME="usermodified" TYPE="foreign" FIELDS="usermodified" REFTABLE="user" REFFIELDS="id"/>
+      </KEYS>
+    </TABLE>
+  </TABLES>
+</XMLDB>
