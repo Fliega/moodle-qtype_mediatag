@@ -2,6 +2,16 @@
 
 All notable changes to this plugin are documented here.
 
+## 1.0.0
+
+- First stable release.
+- Tests for the graders, the response parser, the question and question type classes and attempts with the deferred,
+  interactive, immediate and manual behaviours. Test questions for all four modes are available to the question
+  generator (`range`, `point`, `notags` and `critique`).
+- Behat scenarios for creating a question with a recording, answering with the player, review, tag presets and course
+  backup.
+- README: screenshots of the player, the review and the editor, and a summary of the grading methods.
+
 ## 0.4.0
 
 - Student player: play and pause, 1 and 0.1 second steps, speed menu, a timeline with the waveform and draggable

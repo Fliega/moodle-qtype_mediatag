@@ -9,8 +9,7 @@ A Moodle question type for timing and spotting tasks in audio and video. Student
 time ranges where events happen, tag each one and, if asked, write an observation. Markers are graded on the server
 against the teacher's target events.
 
-> Status: **alpha.** Questions can be written, answered, graded and reviewed. Behat tests and screenshots follow
-> before the first stable release.
+![Student player with two tagged markers](docs/screenshots/player.svg)
 
 ## What it does
 
@@ -43,11 +42,28 @@ table (MM:SS.d or seconds). The keyboard works throughout; the shortcuts apply w
 On review, the student's markers and the answer key appear on two tracks. Selecting a marker or event plays that part
 of the recording.
 
+![Review with the student track and the answer key](docs/screenshots/review.svg)
+
 ## Writing a question
 
 Upload the recording and, optionally, WebVTT captions. The play-and-mark editor appears above the event rows: play the
 recording, press I and O to mark each event, drag the edges to fine-tune, and press 1 to 9 for the expected tag. The
 editor fills in the media length and draws the waveform once, so students do not decode the recording.
+
+![Play-and-mark editor](docs/screenshots/editor.svg)
+
+## Grading
+
+| Method | Modes | Score per event |
+| --- | --- | --- |
+| Temporal overlap (t-IoU) | Ranges | Overlap divided by union, after boundaries within the event's grace buffer snap to it. Below the minimum overlap the marker does not count. |
+| Point proximity | Points | Full credit inside the strict window, falling linearly to nothing at the maximum window. |
+| K of N | All | Full marks once K events are identified with the right tag, otherwise identified / K. |
+| Hybrid | Critique | t-IoU for placement and tags, scaled by the automatic share; the teacher adds the mark for the observations. |
+
+Markers and events are paired one to one, best fit first. The question mark is
+`(sum of weight x score x tag factor - stray markers x penalty x average weight) / sum of weights`, kept between 0
+and 1. The tag factor is 1 for the right tag and the wrong-tag credit otherwise.
 
 ## Use cases
 
@@ -98,6 +114,13 @@ request. Because presets are shared, deleting a user's data keeps the preset and
 - With hybrid grading, Moodle's manual grading behaviour hides all automatic feedback from students, as for essays;
   students see the teacher's comment and mark.
 - The Moodle app shows these questions as not supported.
+
+## Testing
+
+PHPUnit covers the graders, the response parser, the question and question type classes, attempts with the deferred,
+interactive, immediate and manual behaviours, backup and restore, presets, privacy and the renderer. Behat covers
+creating a question with a recording, answering with the player, review, presets and course backup. Both run in
+GitHub Actions on every supported Moodle version with `moodle-plugin-ci`.
 
 ## Contributing
 

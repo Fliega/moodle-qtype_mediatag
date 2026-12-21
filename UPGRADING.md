@@ -2,6 +2,13 @@
 
 Notes for developers and site administrators moving between versions of Media annotation.
 
+## 1.0.0
+
+- No database changes.
+- `tests/helper.php` defines the test questions `range`, `point`, `notags` and `critique` for
+  `test_question_maker` and the `core_question` generator (Behat `template` column). Saved test questions get the
+  recording `tests/fixtures/tones.wav`.
+
 ## 0.4.0
 
 - No database changes.
