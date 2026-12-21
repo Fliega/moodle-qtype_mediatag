@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="mediatag">
+    <name><text>Range and tag</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Range and tag: mark the events.</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <mediatype>audio</mediatype>
+    <interactionmode>range_tag</interactionmode>
+    <gradingmethod>t_iou</gradingmethod>
+    <mediaduration>60.000</mediaduration>
+    <maxplays>3</maxplays>
+    <lockspeed>1</lockspeed>
+    <noseekahead>1</noseekahead>
+    <showwaveform>1</showwaveform>
+    <showtranscript>1</showtranscript>
+    <maxmarkers>20</maxmarkers>
+    <requirenotes>0</requirenotes>
+    <tiouthreshold>0.650</tiouthreshold>
+    <tiouscoring>proportional</tiouscoring>
+    <strictwindow>1.000</strictwindow>
+    <maxwindow>3.000</maxwindow>
+    <kofnrequired>0</kofnrequired>
+    <tagpartial>0.500</tagpartial>
+    <fppenalty>0.250</fppenalty>
+    <autoweight>0.700</autoweight>
+    <waveform>[0,12,24,36,48,60,72,84,96,108,120,132,144,156,168,180,192,204,216,228]</waveform>
+    <media><file name="clip.wav" path="/" encoding="base64">UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==</file></media>
+    <captions><file name="clip.vtt" path="/" encoding="base64">V0VCVlRUCgowMDowMS4wMDAgLS0+IDAwOjA0LjAwMApHb29kIG1vcm5pbmcsIGhvdyBhcmUgeW91Pwo=</file></captions>
+    <tag><label>Hesitation</label><colorhex>#0072B2</colorhex><icon>circle</icon></tag>
+    <tag><label>Stress &amp; tone</label><colorhex>#E69F00</colorhex><icon>square</icon></tag>
+    <span><spantype>target</spantype><startsec>14.200</startsec><endsec>19.800</endsec><gracebuffer>1.500</gracebuffer><tagno>1</tagno><weight>1.000</weight><feedback>Pause before the answer, see @@LINK@@</feedback></span>
+    <span><spantype>target</spantype><startsec>30.000</startsec><endsec>32.500</endsec><gracebuffer>0.500</gracebuffer><tagno>2</tagno><weight>2.500</weight><feedback>Wrong stress</feedback></span>
+    <span><spantype>distractor</spantype><startsec>40.000</startsec><endsec>42.000</endsec><gracebuffer>0.000</gracebuffer><tagno>0</tagno><weight>0.000</weight><feedback>A normal breath</feedback></span>
+    <correctfeedback format="html"><text><![CDATA[<p>Well heard.</p>]]></text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text><![CDATA[<p>Partly right.</p>]]></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text><![CDATA[<p>Listen again: <a href="@@LINK@@">activity</a></p>]]></text></incorrectfeedback>
+    <shownumcorrect/>
+    <hint format="html"><text>Listen to the pauses.</text><shownumcorrect/></hint>
+    <hint format="html"><text>There are two events.</text><clearwrong/></hint>
+  </question>
+  <question type="mediatag">
+    <name><text>Point events</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Point events: mark the events.</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <mediatype>audio</mediatype>
+    <interactionmode>point_spot</interactionmode>
+    <gradingmethod>proximity</gradingmethod>
+    <mediaduration>60.000</mediaduration>
+    <maxplays>0</maxplays>
+    <lockspeed>0</lockspeed>
+    <noseekahead>0</noseekahead>
+    <showwaveform>1</showwaveform>
+    <showtranscript>1</showtranscript>
+    <maxmarkers>20</maxmarkers>
+    <requirenotes>0</requirenotes>
+    <tiouthreshold>0.500</tiouthreshold>
+    <tiouscoring>proportional</tiouscoring>
+    <strictwindow>0.750</strictwindow>
+    <maxwindow>2.250</maxwindow>
+    <kofnrequired>0</kofnrequired>
+    <tagpartial>0.500</tagpartial>
+    <fppenalty>0.250</fppenalty>
+    <autoweight>0.700</autoweight>
+    <waveform></waveform>
+    <media><file name="clip.wav" path="/" encoding="base64">UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==</file></media>
+    <captions></captions>
+    <tag><label>Hesitation</label><colorhex>#0072B2</colorhex><icon>circle</icon></tag>
+    <tag><label>Stress &amp; tone</label><colorhex>#E69F00</colorhex><icon>square</icon></tag>
+    <span><spantype>target</spantype><startsec>5.250</startsec><endsec>5.250</endsec><gracebuffer>0.250</gracebuffer><tagno>1</tagno><weight>1.000</weight><feedback>Whistle</feedback></span>
+    <correctfeedback format="html"><text><![CDATA[<p>Well heard.</p>]]></text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text><![CDATA[<p>Partly right.</p>]]></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text><![CDATA[<p>Listen again: <a href="@@LINK@@">activity</a></p>]]></text></incorrectfeedback>
+    <shownumcorrect/>
+  </question>
+  <question type="mediatag">
+    <name><text>Ranges without tags</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Ranges without tags: mark the events.</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <mediatype>audio</mediatype>
+    <interactionmode>range_notags</interactionmode>
+    <gradingmethod>k_of_n</gradingmethod>
+    <mediaduration>60.000</mediaduration>
+    <maxplays>0</maxplays>
+    <lockspeed>0</lockspeed>
+    <noseekahead>0</noseekahead>
+    <showwaveform>1</showwaveform>
+    <showtranscript>1</showtranscript>
+    <maxmarkers>20</maxmarkers>
+    <requirenotes>0</requirenotes>
+    <tiouthreshold>0.500</tiouthreshold>
+    <tiouscoring>full</tiouscoring>
+    <strictwindow>1.000</strictwindow>
+    <maxwindow>3.000</maxwindow>
+    <kofnrequired>2</kofnrequired>
+    <tagpartial>0.500</tagpartial>
+    <fppenalty>0.250</fppenalty>
+    <autoweight>0.700</autoweight>
+    <waveform></waveform>
+    <media><file name="clip.wav" path="/" encoding="base64">UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==</file></media>
+    <captions></captions>
+    <span><spantype>target</spantype><startsec>3.000</startsec><endsec>6.000</endsec><gracebuffer>1.000</gracebuffer><tagno>0</tagno><weight>1.000</weight><feedback></feedback></span>
+    <span><spantype>target</spantype><startsec>13.000</startsec><endsec>16.000</endsec><gracebuffer>1.000</gracebuffer><tagno>0</tagno><weight>1.000</weight><feedback></feedback></span>
+    <span><spantype>target</spantype><startsec>23.000</startsec><endsec>26.000</endsec><gracebuffer>1.000</gracebuffer><tagno>0</tagno><weight>1.000</weight><feedback></feedback></span>
+    <correctfeedback format="html"><text><![CDATA[<p>Well heard.</p>]]></text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text><![CDATA[<p>Partly right.</p>]]></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text><![CDATA[<p>Listen again: <a href="@@LINK@@">activity</a></p>]]></text></incorrectfeedback>
+    <shownumcorrect/>
+  </question>
+  <question type="mediatag">
+    <name><text>Critique</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Critique: mark the events.</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <mediatype>audio</mediatype>
+    <interactionmode>range_critique</interactionmode>
+    <gradingmethod>hybrid</gradingmethod>
+    <mediaduration>60.000</mediaduration>
+    <maxplays>0</maxplays>
+    <lockspeed>0</lockspeed>
+    <noseekahead>0</noseekahead>
+    <showwaveform>1</showwaveform>
+    <showtranscript>1</showtranscript>
+    <maxmarkers>5</maxmarkers>
+    <requirenotes>1</requirenotes>
+    <tiouthreshold>0.500</tiouthreshold>
+    <tiouscoring>proportional</tiouscoring>
+    <strictwindow>1.000</strictwindow>
+    <maxwindow>3.000</maxwindow>
+    <kofnrequired>0</kofnrequired>
+    <tagpartial>0.500</tagpartial>
+    <fppenalty>0.250</fppenalty>
+    <autoweight>0.600</autoweight>
+    <waveform></waveform>
+    <media><file name="clip.wav" path="/" encoding="base64">UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==</file></media>
+    <captions></captions>
+    <tag><label>Hesitation</label><colorhex>#0072B2</colorhex><icon>circle</icon></tag>
+    <tag><label>Stress &amp; tone</label><colorhex>#E69F00</colorhex><icon>square</icon></tag>
+    <span><spantype>target</spantype><startsec>8.000</startsec><endsec>12.000</endsec><gracebuffer>1.000</gracebuffer><tagno>2</tagno><weight>1.000</weight><feedback>Open question</feedback></span>
+    <correctfeedback format="html"><text><![CDATA[<p>Well heard.</p>]]></text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text><![CDATA[<p>Partly right.</p>]]></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text><![CDATA[<p>Listen again: <a href="@@LINK@@">activity</a></p>]]></text></incorrectfeedback>
+    <shownumcorrect/>
+  </question>
+</quiz>

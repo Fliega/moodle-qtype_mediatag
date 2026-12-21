@@ -2,6 +2,11 @@
 
 Notes for developers and site administrators moving between versions of Media annotation.
 
+## 0.3.0
+
+- No database changes. Backups made with earlier versions hold no media annotation data; make new ones.
+- Tag presets belong to the site or a category and are not part of course backups.
+
 ## 0.2.0
 
 - Upgrade step `2026122100` compares the installed tables with `db/install.xml`. Missing tables are created. A table

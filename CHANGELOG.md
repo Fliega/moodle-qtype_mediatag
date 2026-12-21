@@ -2,6 +2,13 @@
 
 All notable changes to this plugin are documented here.
 
+## 0.3.0
+
+- Course and activity backup, restore and duplication with options, tags, targets, distractors, media, captions,
+  combined feedback and hints. Student attempts keep their markers and play counts.
+- Restoring into the same site reuses shared questions that have not changed instead of copying them.
+- Links to course pages in feedback, tag labels and event notes point to the restored course.
+
 ## 0.2.0
 
 - Tag presets for the site and for course categories: management pages, a preset menu and "Save these tags as a

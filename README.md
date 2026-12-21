@@ -10,7 +10,7 @@ time ranges where events happen, tag each one and, if asked, write an observatio
 against the teacher's target events.
 
 > Status: **alpha, under construction.** The question type installs, saves questions and grades responses. The
-> player, the play-and-mark editor, backup and restore and the review screen follow in the next releases.
+> player, the play-and-mark editor and the review screen follow in the next releases.
 
 ## What it does
 
@@ -21,7 +21,8 @@ against the teacher's target events.
   penalty for stray markers, and distractor events with their own feedback.
 - **Exam controls:** play limit, locked playback speed and no skipping ahead during the first play.
 - **Accessible tags:** a colour-blind safe palette with a shape and a number for every tag.
-- **Portable:** media and WebVTT captions are stored with the question and travel with Moodle XML export and import.
+- **Portable:** media and WebVTT captions are stored with the question and travel with course backups and
+  Moodle XML export and import.
 
 ## Use cases
 
