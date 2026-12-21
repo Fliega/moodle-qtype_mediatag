@@ -2,6 +2,17 @@
 
 Notes for developers and site administrators moving between versions of Media annotation.
 
+## 0.4.0
+
+- No database changes.
+- Questions edited with 0.1.0 to 0.3.0 may have lost their grace buffers, target weights and tag colours or shapes:
+  the form showed the defaults and saving stored them. Check questions that were edited, not only created or imported.
+- New renderer, templates `qtype_mediatag/player`, `media_stage`, `review_tracks`, `author_editor`, `tag_badge` and
+  `hybrid_suggestion`, and AMD modules `student_mediatag`, `review`, `author_mediatag`, `player`, `timeline`,
+  `transcript`, `waveform_core`, `timeutil` and `dom`.
+- The browser modules get their settings from the `data-qmtag-config` attribute, built by
+  `\qtype_mediatag\output\js_config`. It must never contain targets or distractors.
+
 ## 0.3.0
 
 - No database changes. Backups made with earlier versions hold no media annotation data; make new ones.

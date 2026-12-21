@@ -29,6 +29,7 @@ use qtype_mediatag\local\options_helper;
 use qtype_mediatag\local\palette;
 use qtype_mediatag\local\preset_manager;
 use qtype_mediatag\local\timeutil;
+use qtype_mediatag\output\js_config;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -383,6 +384,7 @@ class qtype_mediatag_edit_form extends question_edit_form {
     protected function add_mediatag_span_fields(MoodleQuickForm $mform): void {
         $mform->addElement('header', 'spansheader', get_string('spansheader', 'qtype_mediatag'));
         $mform->setExpanded('spansheader');
+        $this->add_editor($mform);
         $mform->addElement('static', 'spansintro', '', get_string('spansintro', 'qtype_mediatag'));
 
         $tagchoices = [0 => get_string('anytag', 'qtype_mediatag')];
@@ -457,9 +459,25 @@ class qtype_mediatag_edit_form extends question_edit_form {
         );
     }
 
-
-
-
+    /**
+     * Play-and-mark editor, shown once a recording has been chosen.
+     *
+     * @param MoodleQuickForm $mform The form.
+     */
+    protected function add_editor(MoodleQuickForm $mform): void {
+        global $OUTPUT, $PAGE;
+        $id = 'qmtag-editor';
+        $maxmb = get_config('qtype_mediatag', 'waveformmaxmb');
+        $mform->addElement('html', $OUTPUT->render_from_template('qtype_mediatag/author_editor', [
+            'id' => $id,
+            'config' => js_config::for_editor($maxmb === false ? 50.0 : (float)$maxmb),
+            // The recording can be audio or video, and a video element plays both.
+            'isvideo' => true,
+            'showtranscript' => true,
+            'showspeed' => true,
+        ]));
+        $PAGE->requires->js_call_amd('qtype_mediatag/author_mediatag', 'init', [$id]);
+    }
 
     #[\Override]
     protected function data_preprocessing($question) {
@@ -534,6 +552,7 @@ class qtype_mediatag_edit_form extends question_edit_form {
             $question->tagicon[$i] = $tag->icon;
             $i++;
         }
+        $this->name_repeated_values($question, ['taglabel', 'tagcolour', 'tagicon']);
     }
 
     /**
@@ -555,6 +574,26 @@ class qtype_mediatag_edit_form extends question_edit_form {
             $question->spanweight[$i] = format_float((float)$record->weight, -1);
             $question->spanfeedback[$i] = $record->feedback;
             $i++;
+        }
+        $this->name_repeated_values($question, [
+            'spantype', 'spanstart', 'spanend', 'spangrace', 'spantag', 'spanweight', 'spanfeedback',
+        ]);
+    }
+
+    /**
+     * Also give the values of repeated fields under their full names, such as spangrace[0].
+     *
+     * Defaults of repeated fields are stored under the full name and would otherwise win over the
+     * list of stored values, so a saved grace or weight showed its default.
+     *
+     * @param stdClass $question Question data, changed in place.
+     * @param string[] $fields Repeated field names.
+     */
+    protected function name_repeated_values(stdClass $question, array $fields): void {
+        foreach ($fields as $field) {
+            foreach ($question->$field ?? [] as $i => $value) {
+                $question->{$field . '[' . $i . ']'} = $value;
+            }
         }
     }
 

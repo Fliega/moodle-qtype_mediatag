@@ -1,0 +1,106 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template qtype_mediatag/media_stage
+
+    Media element, playback controls, timeline and transcript shared by the student player, the review screen and the editor.
+
+    The controls work through the qtype_mediatag/player module. Regions and actions are found by their data attributes.
+
+    Example context (json):
+    {
+        "isvideo": false,
+        "src": "clip.mp3",
+        "captionssrc": "clip.vtt",
+        "showcaptionsbutton": false,
+        "showtranscript": true,
+        "showspeed": true,
+        "showplays": true,
+        "lang": "en"
+    }
+}}
+<div class="qmtag-media{{#isvideo}} qmtag-isvideo{{/isvideo}}">
+    {{#isvideo}}
+    <video data-qmtag-region="media" {{#src}}src="{{src}}"{{/src}} preload="metadata" playsinline>
+        {{#captionssrc}}<track kind="captions" src="{{captionssrc}}" label="{{#str}} captions, qtype_mediatag {{/str}}" srclang="{{lang}}">{{/captionssrc}}
+    </video>
+    {{/isvideo}}
+    {{^isvideo}}
+    <audio data-qmtag-region="media" {{#src}}src="{{src}}"{{/src}} preload="metadata">
+        {{#captionssrc}}<track kind="captions" src="{{captionssrc}}" label="{{#str}} captions, qtype_mediatag {{/str}}" srclang="{{lang}}">{{/captionssrc}}
+    </audio>
+    {{/isvideo}}
+</div>
+<div class="qmtag-toolbar" role="group" aria-label="{{#str}} playbackcontrols, qtype_mediatag {{/str}}">
+    <button type="button" class="btn btn-secondary btn-sm" data-qmtag-action="back"
+            aria-label="{{#str}} backsecond, qtype_mediatag {{/str}}" title="{{#str}} backsecond, qtype_mediatag {{/str}} (J)">
+        <i class="icon fa fa-backward fa-fw me-0" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="btn btn-primary btn-sm" data-qmtag-action="toggle"
+            aria-label="{{#str}} play, qtype_mediatag {{/str}}" title="{{#str}} play, qtype_mediatag {{/str}} (K)">
+        <span data-qmtag-region="playicon"><i class="icon fa fa-play fa-fw me-0" aria-hidden="true"></i></span>
+        <span data-qmtag-region="pauseicon" hidden><i class="icon fa fa-pause fa-fw me-0" aria-hidden="true"></i></span>
+    </button>
+    <button type="button" class="btn btn-secondary btn-sm" data-qmtag-action="forward"
+            aria-label="{{#str}} forwardsecond, qtype_mediatag {{/str}}" title="{{#str}} forwardsecond, qtype_mediatag {{/str}} (L)">
+        <i class="icon fa fa-forward fa-fw me-0" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="btn btn-secondary btn-sm" data-qmtag-action="stepback"
+            aria-label="{{#str}} backtenth, qtype_mediatag {{/str}}" title="{{#str}} backtenth, qtype_mediatag {{/str}} (,)">
+        −0.1
+    </button>
+    <button type="button" class="btn btn-secondary btn-sm" data-qmtag-action="stepforward"
+            aria-label="{{#str}} forwardtenth, qtype_mediatag {{/str}}" title="{{#str}} forwardtenth, qtype_mediatag {{/str}} (.)">
+        +0.1
+    </button>
+    <span class="qmtag-time" data-qmtag-region="time">00:00.0 / 00:00.0</span>
+    {{#showspeed}}
+    <label class="qmtag-speed">
+        <span>{{#str}} speed, qtype_mediatag {{/str}}</span>
+        <select class="form-control form-control-sm" data-qmtag-region="speed" autocomplete="off">
+            <option value="0.5">0.5x</option>
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+        </select>
+    </label>
+    {{/showspeed}}
+    {{#showcaptionsbutton}}
+    <button type="button" class="btn btn-secondary btn-sm" data-qmtag-action="captions" aria-pressed="true">
+        {{#str}} captions, qtype_mediatag {{/str}}
+    </button>
+    {{/showcaptionsbutton}}
+    {{#showplays}}<span class="qmtag-plays" data-qmtag-region="playsleft"></span>{{/showplays}}
+</div>
+{{#showplays}}<p class="qmtag-hint">{{#str}} playsrule, qtype_mediatag {{/str}}</p>{{/showplays}}
+<div class="qmtag-timeline" dir="ltr" data-qmtag-region="timeline">
+    <div class="qmtag-scrubber" data-qmtag-region="scrubber" role="slider" tabindex="0"
+            aria-label="{{#str}} playposition, qtype_mediatag {{/str}}" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+        <svg class="qmtag-waveform" data-qmtag-region="waveform" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50H1000" vector-effect="non-scaling-stroke"></path></svg>
+    </div>
+    <div class="qmtag-lane" data-qmtag-region="lane"></div>
+    <div class="qmtag-playhead" data-qmtag-region="playhead"></div>
+</div>
+<div class="qmtag-status" role="status" data-qmtag-region="status"></div>
+{{#showtranscript}}
+<details class="qmtag-transcript" data-qmtag-region="transcript" open hidden>
+    <summary>{{#str}} transcript, qtype_mediatag {{/str}}</summary>
+    <ol class="qmtag-cues" data-qmtag-region="cues"></ol>
+</details>
+{{/showtranscript}}

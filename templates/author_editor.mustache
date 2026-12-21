@@ -1,0 +1,59 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template qtype_mediatag/author_editor
+
+    Play-and-mark editor above the event rows of the question form. It only reads and writes the form fields.
+
+    Example context (json):
+    {
+        "id": "qmtag-editor",
+        "config": "{}",
+        "isvideo": true,
+        "src": "",
+        "captionssrc": "",
+        "showcaptionsbutton": false,
+        "showtranscript": true,
+        "showspeed": true,
+        "showplays": false,
+        "lang": "en"
+    }
+}}
+<div class="qmtag qmtag-editor" id="{{id}}" data-qmtag-config="{{config}}" hidden>
+    <p>{{#str}} editorintro, qtype_mediatag {{/str}}</p>
+    {{> qtype_mediatag/media_stage}}
+    <div class="qmtag-marking" role="group" aria-label="{{#str}} markingtools, qtype_mediatag {{/str}}">
+        <button type="button" class="btn btn-primary" data-qmtag-action="markstart">{{#str}} setstart, qtype_mediatag {{/str}} <kbd>I</kbd></button>
+        <button type="button" class="btn btn-primary" data-qmtag-action="markend" disabled>{{#str}} setend, qtype_mediatag {{/str}} <kbd>O</kbd></button>
+        <button type="button" class="btn btn-secondary" data-qmtag-action="preview" disabled>{{#str}} previewselected, qtype_mediatag {{/str}} <kbd>R</kbd></button>
+        <button type="button" class="btn btn-secondary" data-qmtag-action="gotofields" disabled>{{#str}} editorgotofields, qtype_mediatag {{/str}}</button>
+        <button type="button" class="btn btn-secondary" data-qmtag-action="remove" disabled>{{#str}} editorremove, qtype_mediatag {{/str}} <kbd>Delete</kbd></button>
+    </div>
+    <details class="qmtag-keys">
+        <summary>{{#str}} shortcuts, qtype_mediatag {{/str}}</summary>
+        <p>{{#str}} shortcutsintro, qtype_mediatag {{/str}}</p>
+        <dl>
+        <dt><kbd>K</kbd></dt><dd>{{#str}} keyplay, qtype_mediatag {{/str}}</dd>
+        <dt><kbd>J</kbd> <kbd>L</kbd></dt><dd>{{#str}} keysecond, qtype_mediatag {{/str}}</dd>
+        <dt><kbd>,</kbd> <kbd>.</kbd></dt><dd>{{#str}} keytenth, qtype_mediatag {{/str}}</dd>
+        <dt><kbd>I</kbd> <kbd>O</kbd></dt><dd>{{#str}} keymark, qtype_mediatag {{/str}}</dd>
+        <dt><kbd>R</kbd></dt><dd>{{#str}} keypreview, qtype_mediatag {{/str}}</dd>
+        <dt><kbd>1</kbd>–<kbd>9</kbd></dt><dd>{{#str}} keytag, qtype_mediatag {{/str}}</dd>
+        <dt><kbd>Delete</kbd></dt><dd>{{#str}} keydelete, qtype_mediatag {{/str}}</dd>
+        </dl>
+    </details>
+</div>

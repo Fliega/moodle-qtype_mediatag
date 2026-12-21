@@ -1,0 +1,171 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template qtype_mediatag/review_tracks
+
+    Read-only tracks and tables: the student's markers and, when the right answer is shown, the answer key.
+
+    Buttons with data-qmtag-start play their part of the media.
+
+    Example context (json):
+    {
+        "hasmarkers": true,
+        "usetags": true,
+        "usenotes": true,
+        "showoutcome": true,
+        "showfeedback": true,
+        "markers": {
+            "rows": 1,
+            "items": [
+                {
+                    "no": 1,
+                    "left": "23.7%",
+                    "width": "9.3%",
+                    "row": 0,
+                    "start": 14.2,
+                    "end": 19.8,
+                    "ispoint": false,
+                    "time": "00:14.2 to 00:19.8",
+                    "tag": {
+                        "no": 1,
+                        "label": "Hesitation",
+                        "colour": "#0072B2",
+                        "textcolour": "#FFFFFF",
+                        "iconpath": "M3 3h10v10H3z"
+                    },
+                    "note": "Long pause",
+                    "status": {
+                        "class": "correct",
+                        "symbol": "✓",
+                        "text": "Correct"
+                    },
+                    "feedback": "Pause before the answer",
+                    "label": "Play marker 1"
+                }
+            ]
+        },
+        "haskey": true,
+        "key": {
+            "rows": 1,
+            "items": [
+                {
+                    "no": 1,
+                    "left": "23.7%",
+                    "width": "9.3%",
+                    "row": 0,
+                    "start": 14.2,
+                    "end": 19.8,
+                    "ispoint": false,
+                    "time": "00:14.2 to 00:19.8",
+                    "tag": {
+                        "no": 1,
+                        "label": "Hesitation",
+                        "colour": "#0072B2",
+                        "textcolour": "#FFFFFF",
+                        "iconpath": "M3 3h10v10H3z"
+                    },
+                    "type": "Target",
+                    "isdistractor": false,
+                    "found": "Found by marker 1",
+                    "feedback": "Pause before the answer",
+                    "label": "Play target"
+                }
+            ]
+        }
+    }
+}}
+<div class="qmtag-review">
+    <h5 class="qmtag-trackname">{{#str}} reviewyourmarkers, qtype_mediatag {{/str}}</h5>
+    {{^hasmarkers}}<p>{{#str}} reviewnomarkers, qtype_mediatag {{/str}}</p>{{/hasmarkers}}
+    {{#hasmarkers}}
+    <div class="qmtag-track" dir="ltr" style="--qmtag-rows: {{markers.rows}};">
+        {{#markers.items}}
+        <button type="button" class="qmtag-block{{#status}} qmtag-{{class}}{{/status}}{{#ispoint}} qmtag-pin{{/ispoint}}"
+                style="left: {{left}}; width: {{width}}; --qmtag-row: {{row}};"
+                data-qmtag-start="{{start}}" data-qmtag-end="{{end}}" aria-label="{{label}}" title="{{label}}">
+            <span aria-hidden="true">{{no}}{{#status}}{{symbol}}{{/status}}</span>
+        </button>
+        {{/markers.items}}
+    </div>
+    <div class="qmtag-tablewrap">
+        <table class="table table-sm qmtag-table">
+            <caption class="qmtag-hidden">{{#str}} reviewyourmarkers, qtype_mediatag {{/str}}</caption>
+            <thead>
+                <tr>
+                    <th scope="col">{{#str}} marker, qtype_mediatag {{/str}}</th>
+                    <th scope="col">{{#str}} time, qtype_mediatag {{/str}}</th>
+                    {{#usetags}}<th scope="col">{{#str}} tag, qtype_mediatag {{/str}}</th>{{/usetags}}
+                    {{#usenotes}}<th scope="col">{{#str}} observation, qtype_mediatag {{/str}}</th>{{/usenotes}}
+                    {{#showoutcome}}<th scope="col">{{#str}} outcome, qtype_mediatag {{/str}}</th>{{/showoutcome}}
+                    {{#showfeedback}}<th scope="col">{{#str}} spanfeedback, qtype_mediatag {{/str}}</th>{{/showfeedback}}
+                </tr>
+            </thead>
+            <tbody>
+                {{#markers.items}}
+                <tr>
+                    <th scope="row">{{no}}</th>
+                    <td><button type="button" class="btn btn-link p-0" data-qmtag-start="{{start}}" data-qmtag-end="{{end}}" aria-label="{{label}}">{{time}}</button></td>
+                    {{#usetags}}<td>{{#tag}}{{> qtype_mediatag/tag_badge}}{{/tag}}{{^tag}}{{#str}} notag, qtype_mediatag {{/str}}{{/tag}}</td>{{/usetags}}
+                    {{#usenotes}}<td class="qmtag-note">{{note}}</td>{{/usenotes}}
+                    {{#showoutcome}}<td>{{#status}}<span class="qmtag-outcome qmtag-{{class}}"><span aria-hidden="true">{{symbol}}</span> {{text}}</span>{{/status}}</td>{{/showoutcome}}
+                    {{#showfeedback}}<td>{{feedback}}</td>{{/showfeedback}}
+                </tr>
+                {{/markers.items}}
+            </tbody>
+        </table>
+    </div>
+    {{/hasmarkers}}
+    {{#haskey}}
+    <h5 class="qmtag-trackname">{{#str}} reviewkey, qtype_mediatag {{/str}}</h5>
+    <div class="qmtag-track" dir="ltr" style="--qmtag-rows: {{key.rows}};">
+        {{#key.items}}
+        <button type="button" class="qmtag-block qmtag-key{{#isdistractor}} qmtag-distractor{{/isdistractor}}{{#ispoint}} qmtag-pin{{/ispoint}}"
+                style="left: {{left}}; width: {{width}}; --qmtag-row: {{row}};"
+                data-qmtag-start="{{start}}" data-qmtag-end="{{end}}" aria-label="{{label}}" title="{{label}}">
+            <span aria-hidden="true">{{no}}</span>
+        </button>
+        {{/key.items}}
+    </div>
+    <div class="qmtag-tablewrap">
+        <table class="table table-sm qmtag-table">
+            <caption class="qmtag-hidden">{{#str}} reviewkey, qtype_mediatag {{/str}}</caption>
+            <thead>
+                <tr>
+                    <th scope="col">{{#str}} event, qtype_mediatag {{/str}}</th>
+                    <th scope="col">{{#str}} spantype, qtype_mediatag {{/str}}</th>
+                    <th scope="col">{{#str}} time, qtype_mediatag {{/str}}</th>
+                    {{#usetags}}<th scope="col">{{#str}} spantag, qtype_mediatag {{/str}}</th>{{/usetags}}
+                    {{#showoutcome}}<th scope="col">{{#str}} outcome, qtype_mediatag {{/str}}</th>{{/showoutcome}}
+                    <th scope="col">{{#str}} spanfeedback, qtype_mediatag {{/str}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#key.items}}
+                <tr>
+                    <th scope="row">{{no}}</th>
+                    <td>{{type}}</td>
+                    <td><button type="button" class="btn btn-link p-0" data-qmtag-start="{{start}}" data-qmtag-end="{{end}}" aria-label="{{label}}">{{time}}</button></td>
+                    {{#usetags}}<td>{{#tag}}{{> qtype_mediatag/tag_badge}}{{/tag}}{{^tag}}{{^isdistractor}}{{#str}} anytag, qtype_mediatag {{/str}}{{/isdistractor}}{{/tag}}</td>{{/usetags}}
+                    {{#showoutcome}}<td>{{found}}</td>{{/showoutcome}}
+                    <td>{{feedback}}</td>
+                </tr>
+                {{/key.items}}
+            </tbody>
+        </table>
+    </div>
+    {{/haskey}}
+</div>

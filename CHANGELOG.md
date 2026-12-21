@@ -2,6 +2,24 @@
 
 All notable changes to this plugin are documented here.
 
+## 0.4.0
+
+- Student player: play and pause, 1 and 0.1 second steps, speed menu, a timeline with the waveform and draggable
+  markers, set start and end (or drop a pin), tag choices, a table to type exact times, tags and observations, and a
+  loop preview of the selected marker. Everything works from the keyboard, with shortcuts while the focus is in the
+  player and announcements for screen readers.
+- Playback limits: play limit (going back more than 5 seconds starts a new play), locked speed and no skipping ahead
+  during the first play. Plays carry over between quiz pages.
+- Interactive transcript from the WebVTT captions; captions on video can be turned off.
+- Review: the student's markers and the answer key on two tracks with tables. Outcomes, event feedback and the key
+  follow the quiz review options. Selecting a marker or event plays that part of the recording.
+- Play-and-mark editor in the question form: mark events with I and O while listening, drag their edges, choose the
+  expected tag with the number keys. It fills in the media length and stores the waveform, so students never decode
+  the recording.
+- Teachers grading a hybrid question see the suggested mark for placement and tags.
+- Fixed: editing a question showed the default grace, weight, tag colour and shape instead of the saved ones, so saving
+  it again reset them.
+
 ## 0.3.0
 
 - Course and activity backup, restore and duplication with options, tags, targets, distractors, media, captions,

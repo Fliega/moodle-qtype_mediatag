@@ -9,8 +9,8 @@ A Moodle question type for timing and spotting tasks in audio and video. Student
 time ranges where events happen, tag each one and, if asked, write an observation. Markers are graded on the server
 against the teacher's target events.
 
-> Status: **alpha, under construction.** The question type installs, saves questions and grades responses. The
-> player, the play-and-mark editor and the review screen follow in the next releases.
+> Status: **alpha.** Questions can be written, answered, graded and reviewed. Behat tests and screenshots follow
+> before the first stable release.
 
 ## What it does
 
@@ -23,6 +23,31 @@ against the teacher's target events.
 - **Accessible tags:** a colour-blind safe palette with a shape and a number for every tag.
 - **Portable:** media and WebVTT captions are stored with the question and travel with course backups and
   Moodle XML export and import.
+
+## Answering a question
+
+Students play the recording with the player's own controls and mark events on the timeline below it: *Set start* and
+*Set end* for ranges, *Drop a pin here* for points. Markers can be dragged on the timeline or typed exactly in the
+table (MM:SS.d or seconds). The keyboard works throughout; the shortcuts apply while the focus is in the player:
+
+| Key | Action |
+| --- | --- |
+| K | Play or pause |
+| J / L | Back or forward 1 second |
+| , / . | Back or forward 0.1 seconds |
+| I / O | Set the start and the end (I drops a pin in point mode) |
+| R | Play the selected marker |
+| 1 to 9 | Choose a tag for the selected marker |
+| Delete | Delete the selected marker |
+
+On review, the student's markers and the answer key appear on two tracks. Selecting a marker or event plays that part
+of the recording.
+
+## Writing a question
+
+Upload the recording and, optionally, WebVTT captions. The play-and-mark editor appears above the event rows: play the
+recording, press I and O to mark each event, drag the edges to fine-tune, and press 1 to 9 for the expected tag. The
+editor fills in the media length and draws the waveform once, so students do not decode the recording.
 
 ## Use cases
 
@@ -66,6 +91,13 @@ changes existing questions. Presets of a deleted category are removed with it.
 Responses are stored by the Moodle question engine and covered by its privacy provider. This plugin stores who last
 changed each tag preset and the defaults a teacher last used for new questions (user preferences). Both are exported on
 request. Because presets are shared, deleting a user's data keeps the preset and removes the link to the user.
+
+## Limitations
+
+- Playback limits guide honest students. They cannot stop someone from downloading the file or recording the sound.
+- With hybrid grading, Moodle's manual grading behaviour hides all automatic feedback from students, as for essays;
+  students see the teacher's comment and mark.
+- The Moodle app shows these questions as not supported.
 
 ## Contributing
 

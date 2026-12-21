@@ -1,0 +1,88 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+declare(strict_types=1);
+
+namespace qtype_mediatag;
+
+defined('MOODLE_INTERNAL') || die();
+
+global $CFG;
+require_once($CFG->dirroot . '/question/type/edit_question_form.php');
+require_once($CFG->dirroot . '/question/type/mediatag/edit_mediatag_form.php');
+require_once($CFG->dirroot . '/question/format/xml/format.php');
+
+#[\PHPUnit\Framework\Attributes\CoversClass(\qtype_mediatag_edit_form::class)]
+/**
+ * Tests that the editing form shows the stored values of a question.
+ *
+ * @package    qtype_mediatag
+ * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @author     Fliega
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \qtype_mediatag_edit_form
+ */
+final class edit_form_test extends \advanced_testcase {
+    /**
+     * Fields with a default in a repeated group keep their stored value.
+     *
+     * Moodle stores the defaults of repeated fields under their full names, which win over the
+     * lists the form receives for an existing question.
+     */
+    public function test_stored_values_win_over_defaults(): void {
+        global $DB, $PAGE;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $PAGE->set_url('/question/bank/editquestion/question.php');
+        $course = $this->getDataGenerator()->create_course();
+        $quiz = $this->getDataGenerator()->create_module('quiz', ['course' => $course->id]);
+        $context = \core\context\module::instance((int)$quiz->cmid);
+        $category = $this->getDataGenerator()->get_plugin_generator('core_question')
+            ->create_question_category(['contextid' => $context->id]);
+        $importer = new \qformat_xml();
+        $importer->setCategory($category);
+        $importer->setContexts([$context]);
+        $importer->setFilename(__DIR__ . '/fixtures/questions.xml');
+        $importer->setCatfromfile(false);
+        $importer->setContextfromfile(false);
+        $importer->setStoponerror(true);
+        $importer->set_display_progress(false);
+        $this->assertTrue($importer->importprocess());
+        $id = (int)reset($importer->questionids);
+        $DB->set_field('qtype_mediatag_tags', 'colorhex', '#009E73', ['questionid' => $id, 'tagno' => 2]);
+        $DB->set_field('qtype_mediatag_tags', 'icon', 'star', ['questionid' => $id, 'tagno' => 2]);
+
+        $question = \question_bank::load_question_data($id);
+        $question->formoptions = (object)['canedit' => true, 'canmove' => true, 'cansaveasnew' => true, 'repeatelements' => true];
+        $question->beingcopied = false;
+        $contexts = new \core_question\local\bank\question_edit_contexts($context);
+        $form = new \qtype_mediatag_edit_form(new \moodle_url('/'), $question, $category, $contexts);
+        $form->set_data($question);
+        $mform = (new \ReflectionProperty($form, '_form'))->getValue($form);
+
+        $value = fn(string $group): array => $mform->getElement($group)->getValue();
+        $this->assertSame('1.5', $value('spantiming[0]')['spangrace[0]']);
+        $this->assertSame('0.5', $value('spantiming[1]')['spangrace[1]']);
+        $this->assertSame('2.5', $value('spanscoring[1]')['spanweight[1]']);
+        $this->assertSame('0', $value('spanscoring[2]')['spanweight[2]']);
+        $this->assertSame(['#009E73'], $value('tagrow[1]')['tagcolour[1]']);
+        $this->assertSame(['star'], $value('tagrow[1]')['tagicon[1]']);
+        // Blank rows still get their defaults.
+        $this->assertSame('1', $value('spanscoring[3]')['spanweight[3]']);
+        $this->assertSame(['#0072B2'], $value('tagrow[0]')['tagcolour[0]']);
+        $this->assertSame(['#009E73'], $value('tagrow[2]')['tagcolour[2]']);
+    }
+}
