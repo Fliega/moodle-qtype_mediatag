@@ -27,7 +27,9 @@ use qtype_mediatag\grading\config;
 use qtype_mediatag\grading\span;
 use qtype_mediatag\local\options_helper;
 use qtype_mediatag\local\palette;
+use qtype_mediatag\local\preset_manager;
 use qtype_mediatag\local\timeutil;
+use qtype_mediatag\output\js_config;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -53,6 +55,9 @@ class qtype_mediatag_edit_form extends question_edit_form {
 
     /** @var int Span rows shown on a new question. */
     protected const SPAN_ROWS = 3;
+
+    /** @var stdClass|false|null Preset chosen with "Apply preset", false when none, null before the first check. */
+    protected $presettoapply = null;
 
     #[\Override]
     public function qtype() {
@@ -227,6 +232,7 @@ class qtype_mediatag_edit_form extends question_edit_form {
     protected function add_mediatag_tag_fields(MoodleQuickForm $mform): void {
         $mform->addElement('header', 'tagsheader', get_string('tagsheader', 'qtype_mediatag'));
         $mform->addElement('static', 'tagsintro', '', get_string('tagsintro', 'qtype_mediatag'));
+        $this->add_preset_picker($mform);
 
         $existing = count($this->question->options->tags ?? []);
         $rows = max(self::TAG_ROWS, $existing + 1);
@@ -243,7 +249,7 @@ class qtype_mediatag_edit_form extends question_edit_form {
             'tagcolour' => ['type' => PARAM_TEXT],
             'tagicon' => ['type' => PARAM_ALPHA],
         ];
-        $this->repeat_elements(
+        $count = $this->repeat_elements(
             $repeated,
             $rows,
             $options,
@@ -253,10 +259,119 @@ class qtype_mediatag_edit_form extends question_edit_form {
             get_string('addmoretags', 'qtype_mediatag'),
             true
         );
-        for ($i = 0; $i < $rows + 2; $i++) {
-            if ($mform->elementExists("tagcolour[$i]")) {
-                $mform->setDefault("tagcolour[$i]", palette::default_colour($i + 1));
-                $mform->setDefault("tagicon[$i]", palette::default_icon($i + 1));
+        // The colour and shape selects sit inside groups, so set their defaults by name.
+        for ($i = 0; $i < $count; $i++) {
+            $mform->setDefault("tagcolour[$i]", palette::default_colour($i + 1));
+            $mform->setDefault("tagicon[$i]", palette::default_icon($i + 1));
+        }
+        $this->add_save_preset_fields($mform);
+    }
+
+    /**
+     * Menu of the tag presets offered here and a button that copies one into the tag rows.
+     *
+     * @param MoodleQuickForm $mform The form.
+     */
+    protected function add_preset_picker(MoodleQuickForm $mform): void {
+        $choices = [];
+        foreach (preset_manager::available_for($this->context) as $preset) {
+            // The option group template escapes its label.
+            $group = preset_manager::context_name($preset->context, false);
+            $choices[$group][$preset->id] = format_string($preset->name, true, ['context' => $preset->context]);
+        }
+        if (!$choices) {
+            return;
+        }
+        $picker = [
+            $mform->createElement(
+                'selectgroups',
+                'applypresetid',
+                get_string('presetchoose', 'qtype_mediatag'),
+                $choices,
+                null,
+                true
+            ),
+            $mform->createElement('submit', 'applypreset', get_string('presetapply', 'qtype_mediatag')),
+        ];
+        $mform->addGroup($picker, 'presetpicker', get_string('presetchoose', 'qtype_mediatag'), ' ', false);
+        $mform->setType('applypresetid', PARAM_INT);
+        $mform->registerNoSubmitButton('applypreset');
+        $mform->addHelpButton('presetpicker', 'presetchoose', 'qtype_mediatag');
+    }
+
+    /**
+     * Fields to store the tags of this question as a new preset.
+     *
+     * @param MoodleQuickForm $mform The form.
+     */
+    protected function add_save_preset_fields(MoodleQuickForm $mform): void {
+        $contexts = [];
+        foreach (preset_manager::manageable_contexts_for($this->context) as $id => $context) {
+            $contexts[$id] = preset_manager::context_name($context);
+        }
+        if (!$contexts) {
+            return;
+        }
+        $mform->addElement('text', 'savepresetname', get_string('presetsaveas', 'qtype_mediatag'), ['size' => 30]);
+        $mform->setType('savepresetname', PARAM_TEXT);
+        $mform->addHelpButton('savepresetname', 'presetsaveas', 'qtype_mediatag');
+        $mform->addElement('select', 'savepresetcontext', get_string('presetsavein', 'qtype_mediatag'), $contexts);
+        $mform->setType('savepresetcontext', PARAM_INT);
+        // Offer the nearest category first: it is usually where colleagues look.
+        $mform->setDefault('savepresetcontext', array_key_last($contexts));
+        $mform->hideIf('savepresetcontext', 'savepresetname', 'eq', '');
+    }
+
+    /**
+     * Preset the teacher asked to apply, when it is offered in this context.
+     *
+     * @return stdClass|null
+     */
+    protected function preset_to_apply(): ?stdClass {
+        if ($this->presettoapply === null) {
+            $this->presettoapply = false;
+            $id = (int)parent::optional_param('applypresetid', 0, PARAM_INT);
+            if ($id && parent::optional_param('applypreset', '', PARAM_RAW) !== '') {
+                $this->presettoapply = preset_manager::available_for($this->context)[$id] ?? false;
+            }
+        }
+        return $this->presettoapply ?: null;
+    }
+
+    #[\Override]
+    public function optional_param($name, $default, $type) {
+        $value = parent::optional_param($name, $default, $type);
+        // Show enough tag rows for the preset being applied.
+        if ($name === 'notags' && ($preset = $this->preset_to_apply())) {
+            $value = min(palette::MAXTAGS, max((int)$value, count($preset->tags)));
+        }
+        return $value;
+    }
+
+    #[\Override]
+    public function definition_after_data() {
+        parent::definition_after_data();
+        $preset = $this->preset_to_apply();
+        if (!$preset) {
+            return;
+        }
+        $mform = $this->_form;
+        $tags = array_values($preset->tags);
+        $rows = (int)$mform->getElementValue('notags');
+        for ($i = 0; $i < $rows; $i++) {
+            if (!$mform->elementExists("tagrow[$i]")) {
+                continue;
+            }
+            $tag = $tags[$i] ?? null;
+            $values = [
+                "taglabel[$i]" => $tag->label ?? '',
+                "tagcolour[$i]" => $tag->colorhex ?? palette::default_colour($i + 1),
+                "tagicon[$i]" => $tag->icon ?? palette::default_icon($i + 1),
+            ];
+            foreach ($mform->getElement("tagrow[$i]")->getElements() as $element) {
+                if (array_key_exists($element->getName(), $values)) {
+                    $element->setValue($values[$element->getName()]);
+                }
             }
         }
     }
@@ -269,6 +384,7 @@ class qtype_mediatag_edit_form extends question_edit_form {
     protected function add_mediatag_span_fields(MoodleQuickForm $mform): void {
         $mform->addElement('header', 'spansheader', get_string('spansheader', 'qtype_mediatag'));
         $mform->setExpanded('spansheader');
+        $this->add_editor($mform);
         $mform->addElement('static', 'spansintro', '', get_string('spansintro', 'qtype_mediatag'));
 
         $tagchoices = [0 => get_string('anytag', 'qtype_mediatag')];
@@ -343,9 +459,25 @@ class qtype_mediatag_edit_form extends question_edit_form {
         );
     }
 
-
-
-
+    /**
+     * Play-and-mark editor, shown once a recording has been chosen.
+     *
+     * @param MoodleQuickForm $mform The form.
+     */
+    protected function add_editor(MoodleQuickForm $mform): void {
+        global $OUTPUT, $PAGE;
+        $id = 'qmtag-editor';
+        $maxmb = get_config('qtype_mediatag', 'waveformmaxmb');
+        $mform->addElement('html', $OUTPUT->render_from_template('qtype_mediatag/author_editor', [
+            'id' => $id,
+            'config' => js_config::for_editor($maxmb === false ? 50.0 : (float)$maxmb),
+            // The recording can be audio or video, and a video element plays both.
+            'isvideo' => true,
+            'showtranscript' => true,
+            'showspeed' => true,
+        ]));
+        $PAGE->requires->js_call_amd('qtype_mediatag/author_mediatag', 'init', [$id]);
+    }
 
     #[\Override]
     protected function data_preprocessing($question) {
@@ -420,6 +552,7 @@ class qtype_mediatag_edit_form extends question_edit_form {
             $question->tagicon[$i] = $tag->icon;
             $i++;
         }
+        $this->name_repeated_values($question, ['taglabel', 'tagcolour', 'tagicon']);
     }
 
     /**
@@ -442,6 +575,26 @@ class qtype_mediatag_edit_form extends question_edit_form {
             $question->spanfeedback[$i] = $record->feedback;
             $i++;
         }
+        $this->name_repeated_values($question, [
+            'spantype', 'spanstart', 'spanend', 'spangrace', 'spantag', 'spanweight', 'spanfeedback',
+        ]);
+    }
+
+    /**
+     * Also give the values of repeated fields under their full names, such as spangrace[0].
+     *
+     * Defaults of repeated fields are stored under the full name and would otherwise win over the
+     * list of stored values, so a saved grace or weight showed its default.
+     *
+     * @param stdClass $question Question data, changed in place.
+     * @param string[] $fields Repeated field names.
+     */
+    protected function name_repeated_values(stdClass $question, array $fields): void {
+        foreach ($fields as $field) {
+            foreach ($question->$field ?? [] as $i => $value) {
+                $question->{$field . '[' . $i . ']'} = $value;
+            }
+        }
     }
 
     #[\Override]
@@ -452,6 +605,9 @@ class qtype_mediatag_edit_form extends question_edit_form {
         $tagrows = $this->tag_rows($data);
         $errors += $this->validate_tags($data, $tagrows);
         $errors += $this->validate_spans($data, $tagrows);
+        if (trim((string)($data['savepresetname'] ?? '')) !== '' && !$tagrows) {
+            $errors['savepresetname'] = get_string('errorpresetnotags', 'qtype_mediatag');
+        }
         return $errors;
     }
 

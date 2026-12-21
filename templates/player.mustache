@@ -1,0 +1,142 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template qtype_mediatag/player
+
+    The question as students see it: player, timeline and the marking tools, or the review tracks when read-only.
+
+    The hidden fields hold the response; qtype_mediatag/student_mediatag keeps them in step with the timeline and the table.
+
+    Example context (json):
+    {
+        "id": "q1:1_qmtag",
+        "config": "{}",
+        "readonly": false,
+        "point": false,
+        "usetags": true,
+        "usenotes": true,
+        "requirenotes": true,
+        "maxnotelength": 2000,
+        "tags": [
+            {
+                "no": 1,
+                "label": "Hesitation",
+                "colour": "#0072B2",
+                "textcolour": "#FFFFFF",
+                "iconpath": "M3 3h10v10H3z",
+                "hotkey": 1
+            }
+        ],
+        "markersname": "q1:1_markers",
+        "markers": "",
+        "playsname": "q1:1_plays",
+        "plays": 0,
+        "isvideo": false,
+        "src": "clip.mp3",
+        "captionssrc": "clip.vtt",
+        "showcaptionsbutton": false,
+        "showtranscript": true,
+        "showspeed": true,
+        "showplays": true,
+        "lang": "en"
+    }
+}}
+<div class="qmtag ablock" id="{{id}}" data-qmtag-config="{{config}}">
+    <noscript><p class="alert alert-warning">{{#str}} noscript, qtype_mediatag {{/str}}</p></noscript>
+    {{> qtype_mediatag/media_stage}}
+    {{#readonly}}
+    {{#review}}{{> qtype_mediatag/review_tracks}}{{/review}}
+    {{/readonly}}
+    {{^readonly}}
+    <input type="hidden" name="{{markersname}}" value="{{markers}}" data-qmtag-region="markers">
+    <input type="hidden" name="{{playsname}}" value="{{plays}}" data-qmtag-region="plays">
+    <div class="qmtag-marking" role="group" aria-label="{{#str}} markingtools, qtype_mediatag {{/str}}">
+        {{#point}}
+        <button type="button" class="btn btn-primary" data-qmtag-action="markstart">{{#str}} droppin, qtype_mediatag {{/str}} <kbd>I</kbd></button>
+        {{/point}}
+        {{^point}}
+        <button type="button" class="btn btn-primary" data-qmtag-action="markstart">{{#str}} setstart, qtype_mediatag {{/str}} <kbd>I</kbd></button>
+        <button type="button" class="btn btn-primary" data-qmtag-action="markend" disabled>{{#str}} setend, qtype_mediatag {{/str}} <kbd>O</kbd></button>
+        {{/point}}
+        <button type="button" class="btn btn-secondary" data-qmtag-action="preview" disabled>{{#str}} previewselected, qtype_mediatag {{/str}} <kbd>R</kbd></button>
+    </div>
+    {{#usetags}}
+    <div class="qmtag-tagpanel" data-qmtag-region="tagpanel" role="group" aria-labelledby="{{id}}-tagtitle" hidden>
+        <div id="{{id}}-tagtitle" data-qmtag-region="tagtitle"></div>
+        <div class="qmtag-tagchoices">
+            {{#tags}}
+            <button type="button" class="qmtag-tagchoice" data-qmtag-tag="{{no}}" aria-pressed="false">
+                {{> qtype_mediatag/tag_badge}}
+            </button>
+            {{/tags}}
+        </div>
+    </div>
+    {{/usetags}}
+    <div class="qmtag-tablewrap">
+        <table class="table table-sm qmtag-table" data-qmtag-region="table" hidden>
+            <caption class="qmtag-hidden">{{#str}} reviewyourmarkers, qtype_mediatag {{/str}}</caption>
+            <thead>
+                <tr>
+                    <th scope="col">{{#str}} marker, qtype_mediatag {{/str}}</th>
+                    {{#point}}<th scope="col">{{#str}} time, qtype_mediatag {{/str}}</th>{{/point}}
+                    {{^point}}<th scope="col">{{#str}} spanstart, qtype_mediatag {{/str}}</th>
+                    <th scope="col">{{#str}} spanend, qtype_mediatag {{/str}}</th>{{/point}}
+                    {{#usetags}}<th scope="col">{{#str}} tag, qtype_mediatag {{/str}}</th>{{/usetags}}
+                    {{#usenotes}}<th scope="col">{{#str}} observation, qtype_mediatag {{/str}}{{#requirenotes}} ({{#str}} required {{/str}}){{/requirenotes}}</th>{{/usenotes}}
+                    <th scope="col">{{#str}} actions {{/str}}</th>
+                </tr>
+            </thead>
+            <tbody data-qmtag-region="rows"></tbody>
+        </table>
+    </div>
+    <p class="qmtag-hint" data-qmtag-region="empty">{{#point}}{{#str}} emptypoint, qtype_mediatag {{/str}}{{/point}}{{^point}}{{#str}} emptyrange, qtype_mediatag {{/str}}{{/point}}</p>
+    <template data-qmtag-region="rowtemplate">
+        <tr>
+            <td><button type="button" class="btn btn-link p-0" data-qmtag-field="select"></button></td>
+            <td><input type="text" class="form-control form-control-sm qmtag-timeinput" data-qmtag-field="start" autocomplete="off"></td>
+            {{^point}}<td><input type="text" class="form-control form-control-sm qmtag-timeinput" data-qmtag-field="end" autocomplete="off"></td>{{/point}}
+            {{#usetags}}
+            <td>
+                <select class="form-control form-control-sm" data-qmtag-field="tag" autocomplete="off">
+                    <option value="0">{{#str}} notag, qtype_mediatag {{/str}}</option>
+                    {{#tags}}<option value="{{no}}">{{no}}. {{label}}</option>{{/tags}}
+                </select>
+            </td>
+            {{/usetags}}
+            {{#usenotes}}<td><textarea class="form-control form-control-sm" rows="2" maxlength="{{maxnotelength}}" data-qmtag-field="note"></textarea></td>{{/usenotes}}
+            <td class="qmtag-rowactions">
+                <button type="button" class="btn btn-secondary btn-sm" data-qmtag-field="preview"><i class="icon fa fa-play fa-fw me-0" aria-hidden="true"></i></button>
+                <button type="button" class="btn btn-secondary btn-sm" data-qmtag-field="delete"><i class="icon fa fa-trash fa-fw me-0" aria-hidden="true"></i></button>
+            </td>
+        </tr>
+    </template>
+    <details class="qmtag-keys">
+        <summary>{{#str}} shortcuts, qtype_mediatag {{/str}}</summary>
+        <p>{{#str}} shortcutsintro, qtype_mediatag {{/str}}</p>
+        <dl>
+        <dt><kbd>K</kbd></dt><dd>{{#str}} keyplay, qtype_mediatag {{/str}}</dd>
+        <dt><kbd>J</kbd> <kbd>L</kbd></dt><dd>{{#str}} keysecond, qtype_mediatag {{/str}}</dd>
+        <dt><kbd>,</kbd> <kbd>.</kbd></dt><dd>{{#str}} keytenth, qtype_mediatag {{/str}}</dd>
+        {{#point}}<dt><kbd>I</kbd></dt><dd>{{#str}} droppin, qtype_mediatag {{/str}}</dd>{{/point}}
+        {{^point}}<dt><kbd>I</kbd> <kbd>O</kbd></dt><dd>{{#str}} keymark, qtype_mediatag {{/str}}</dd>{{/point}}
+        <dt><kbd>R</kbd></dt><dd>{{#str}} keypreview, qtype_mediatag {{/str}}</dd>
+        {{#usetags}}<dt><kbd>1</kbd>–<kbd>9</kbd></dt><dd>{{#str}} keytag, qtype_mediatag {{/str}}</dd>{{/usetags}}
+        <dt><kbd>Delete</kbd></dt><dd>{{#str}} keydelete, qtype_mediatag {{/str}}</dd>
+        </dl>
+    </details>
+    {{/readonly}}
+</div>

@@ -44,3 +44,23 @@ function qtype_mediatag_pluginfile($course, $cm, $context, $filearea, $args, $fo
     // Media must support byte ranges so players can seek; send_stored_file() handles Range requests.
     question_pluginfile($course, $context, 'qtype_mediatag', $filearea, $args, $forcedownload, $options);
 }
+
+/**
+ * Add the tag presets page to the settings menu of a course category.
+ *
+ * @param navigation_node $navigation Category settings node.
+ * @param context_coursecat $context Category context.
+ */
+function qtype_mediatag_extend_navigation_category_settings(navigation_node $navigation, context_coursecat $context): void {
+    if (!has_capability('qtype/mediatag:managepresets', $context)) {
+        return;
+    }
+    $navigation->add(
+        get_string('presets', 'qtype_mediatag'),
+        new moodle_url('/question/type/mediatag/presets.php', ['contextid' => $context->id]),
+        navigation_node::TYPE_SETTING,
+        null,
+        'qtype_mediatag_presets',
+        new pix_icon('i/settings', '')
+    );
+}

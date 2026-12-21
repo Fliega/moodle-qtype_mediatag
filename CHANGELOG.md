@@ -2,6 +2,53 @@
 
 All notable changes to this plugin are documented here.
 
+## 1.0.0
+
+- First stable release.
+- Tests for the graders, the response parser, the question and question type classes and attempts with the deferred,
+  interactive, immediate and manual behaviours. Test questions for all four modes are available to the question
+  generator (`range`, `point`, `notags` and `critique`).
+- Behat scenarios for creating a question with a recording, answering with the player, review, tag presets and course
+  backup.
+- README: screenshots of the player, the review and the editor, and a summary of the grading methods.
+
+## 0.4.0
+
+- Student player: play and pause, 1 and 0.1 second steps, speed menu, a timeline with the waveform and draggable
+  markers, set start and end (or drop a pin), tag choices, a table to type exact times, tags and observations, and a
+  loop preview of the selected marker. Everything works from the keyboard, with shortcuts while the focus is in the
+  player and announcements for screen readers.
+- Playback limits: play limit (going back more than 5 seconds starts a new play), locked speed and no skipping ahead
+  during the first play. Plays carry over between quiz pages.
+- Interactive transcript from the WebVTT captions; captions on video can be turned off.
+- Review: the student's markers and the answer key on two tracks with tables. Outcomes, event feedback and the key
+  follow the quiz review options. Selecting a marker or event plays that part of the recording.
+- Play-and-mark editor in the question form: mark events with I and O while listening, drag their edges, choose the
+  expected tag with the number keys. It fills in the media length and stores the waveform, so students never decode
+  the recording.
+- Teachers grading a hybrid question see the suggested mark for placement and tags.
+- Fixed: editing a question showed the default grace, weight, tag colour and shape instead of the saved ones, so saving
+  it again reset them.
+
+## 0.3.0
+
+- Course and activity backup, restore and duplication with options, tags, targets, distractors, media, captions,
+  combined feedback and hints. Student attempts keep their markers and play counts.
+- Restoring into the same site reuses shared questions that have not changed instead of copying them.
+- Links to course pages in feedback, tag labels and event notes point to the restored course.
+
+## 0.2.0
+
+- Tag presets for the site and for course categories: management pages, a preset menu and "Save these tags as a
+  preset" in the question editor. Presets of a deleted category are removed.
+- Events for created, updated and deleted presets.
+- Privacy provider for preset authorship and the defaults saved for new questions.
+- Upgrade repairs tables left by development builds: tables that lack fields are rebuilt and their rows copied; the
+  old copy is kept as `qtype_mediatag_old_<table>` until uninstall. Uninstalling also removes saved defaults.
+- Fixed: the defaults for minimum overlap, wrong-tag credit and false-positive penalty were not remembered for new
+  questions.
+- Fixed: new tag rows did not get their default colour and shape.
+
 ## 0.1.0
 
 - New question type with four interaction modes (range and tag, point events, ranges without tags, annotate, tag and

@@ -45,6 +45,18 @@ final class palette {
     /** @var string[] Badge shapes, drawn by the plugin's own SVG templates. */
     public const ICONS = ['circle', 'square', 'triangle', 'diamond', 'star', 'hexagon', 'cross', 'plus'];
 
+    /** @var array<string, string> SVG path of each badge shape in a 16 by 16 box. */
+    public const ICON_PATHS = [
+        'circle' => 'M8 2a6 6 0 1 0 0 12A6 6 0 1 0 8 2z',
+        'square' => 'M3 3h10v10H3z',
+        'triangle' => 'M8 2l6.5 11.5h-13z',
+        'diamond' => 'M8 1l7 7-7 7-7-7z',
+        'star' => 'M8 1l2.1 4.6 5 .6-3.7 3.4 1 4.9L8 12l-4.4 2.5 1-4.9L.9 6.2l5-.6z',
+        'hexagon' => 'M4.5 2h7L15 8l-3.5 6h-7L1 8z',
+        'cross' => 'M3.8 2L8 6.2 12.2 2 14 3.8 9.8 8l4.2 4.2-1.8 1.8L8 9.8 3.8 14 2 12.2 6.2 8 2 3.8z',
+        'plus' => 'M6.5 2h3v4.5H14v3H9.5V14h-3V9.5H2v-3h4.5z',
+    ];
+
     /** @var int Largest number of tags per question; tags 1 to 9 also have hotkeys. */
     public const MAXTAGS = 12;
 
@@ -116,6 +128,23 @@ final class palette {
      */
     public static function clean_icon(string $icon, int $tagno): string {
         return in_array($icon, self::ICONS, true) ? $icon : self::default_icon($tagno);
+    }
+
+    /**
+     * Data of a tag for the badge template and the browser modules.
+     *
+     * @param \stdClass $tag Tag with no, label, colour and icon.
+     * @return array{no: int, label: string, colour: string, textcolour: string, iconpath: string}
+     */
+    public static function export_tag(\stdClass $tag): array {
+        return [
+            'no' => (int)$tag->no,
+            // Templates and scripts escape the label.
+            'label' => format_string((string)$tag->label, true, ['escape' => false]),
+            'colour' => (string)$tag->colour,
+            'textcolour' => self::text_colour((string)$tag->colour),
+            'iconpath' => self::ICON_PATHS[$tag->icon] ?? self::ICON_PATHS['circle'],
+        ];
     }
 
     /**
