@@ -29,6 +29,14 @@ use qtype_mediatag\admin\setting_number;
 
 defined('MOODLE_INTERNAL') || die();
 
+// Site-wide tag presets. Category presets are managed from each category's settings menu.
+$ADMIN->add('qtypesettings', new admin_externalpage(
+    'qtype_mediatag_presets',
+    new lang_string('presetssite', 'qtype_mediatag'),
+    new moodle_url('/question/type/mediatag/presets.php'),
+    'qtype/mediatag:managepresets'
+));
+
 if ($ADMIN->fulltree) {
     $settings->add(new admin_setting_heading(
         'qtype_mediatag/gradingdefaults',

@@ -46,6 +46,14 @@ To uninstall, delete all media annotation questions, then uninstall the plugin u
 Plugins overview*. The question type can be disabled under *Site administration > Plugins > Question types > Manage
 question types* without uninstalling it.
 
+## Tag presets
+
+Tag presets are reusable tag sets, for example *Phonetic errors* or *Clinical communication*. Site presets are managed
+under *Site administration > Plugins > Question types > Media annotation tag presets (site)*; category presets from
+the category's *More* menu (*Media annotation tag presets*). In the question editor, teachers pick a preset to copy its
+tags into the question, or save the question's tags as a new preset. Presets are copies: changing or deleting one never
+changes existing questions. Presets of a deleted category are removed with it.
+
 ## Capabilities
 
 | Capability | Default | Purpose |
@@ -54,7 +62,9 @@ question types* without uninstalling it.
 
 ## Privacy
 
-Responses are stored by the Moodle question engine and covered by its privacy provider.
+Responses are stored by the Moodle question engine and covered by its privacy provider. This plugin stores who last
+changed each tag preset and the defaults a teacher last used for new questions (user preferences). Both are exported on
+request. Because presets are shared, deleting a user's data keeps the preset and removes the link to the user.
 
 ## Contributing
 

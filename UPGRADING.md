@@ -2,6 +2,17 @@
 
 Notes for developers and site administrators moving between versions of Media annotation.
 
+## 0.2.0
+
+- Upgrade step `2026122100` compares the installed tables with `db/install.xml`. Missing tables are created. A table
+  that lacks fields is renamed to `qtype_mediatag_old_<table>`, created again and its rows copied (ids kept); the
+  upgrade lists every repaired table. Check the old copies, then uninstall them by uninstalling the plugin or drop them
+  by hand.
+- New cache definition `qtype_mediatag/presets` (application cache, keyed by context id).
+- New events `\qtype_mediatag\event\preset_created`, `preset_updated` and `preset_deleted`; automatic changes are logged
+  with user id 0 and `other['automatic'] = true`.
+- `\qtype_mediatag\local\preset_manager` is the only write path for presets.
+
 ## 0.1.0
 
 First release. No upgrade steps.

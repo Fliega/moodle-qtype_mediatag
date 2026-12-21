@@ -27,6 +27,7 @@ use qtype_mediatag\grading\config;
 use qtype_mediatag\grading\span;
 use qtype_mediatag\local\options_helper;
 use qtype_mediatag\local\palette;
+use qtype_mediatag\local\preset_manager;
 use qtype_mediatag\local\timeutil;
 
 defined('MOODLE_INTERNAL') || die();
@@ -123,9 +124,11 @@ class qtype_mediatag extends question_type {
     #[\Override]
     public function save_defaults_for_new_questions(stdClass $fromform): void {
         parent::save_defaults_for_new_questions($fromform);
+        // Percent fields arrive as percentages; remember them as the stored fractions.
+        $values = options_helper::from_form($fromform);
         foreach (['interactionmode', 'gradingmethod', 'tiouthreshold', 'tagpartial', 'fppenalty', 'maxmarkers'] as $field) {
-            if (isset($fromform->$field)) {
-                $this->set_default_value($field, (string)$fromform->$field);
+            if (isset($values[$field])) {
+                $this->set_default_value($field, (string)$values[$field]);
             }
         }
     }
@@ -174,6 +177,7 @@ class qtype_mediatag extends question_type {
 
         $tagmap = $this->save_tags($question);
         $this->save_spans($question, $tagmap, $options);
+        $this->save_tag_preset($question);
         $this->save_hints($question, true);
         return true;
     }
@@ -212,6 +216,36 @@ class qtype_mediatag extends question_type {
             $DB->insert_records('qtype_mediatag_tags', $records);
         }
         return $map;
+    }
+
+    /**
+     * Store the tags of the form as a new preset when the teacher asked for it.
+     *
+     * Only contexts offered for the question's own context are accepted, and the teacher needs
+     * the preset capability there.
+     *
+     * @param stdClass $question Form data.
+     */
+    protected function save_tag_preset(stdClass $question): void {
+        $name = trim((string)($question->savepresetname ?? ''));
+        $contextid = (int)($question->savepresetcontext ?? 0);
+        if ($name === '' || !$contextid || empty($question->context)) {
+            return;
+        }
+        $context = null;
+        foreach (preset_manager::contexts_for($question->context) as $candidate) {
+            if ((int)$candidate->id === $contextid) {
+                $context = $candidate;
+            }
+        }
+        if (!$context) {
+            throw new coding_exception('Tag presets can only be saved for the site or a category above the question.');
+        }
+        require_capability(preset_manager::CAPABILITY, $context);
+        $tags = preset_manager::tags_from_form($question);
+        if ($tags) {
+            preset_manager::create($context, $name, $tags);
+        }
     }
 
     /**
