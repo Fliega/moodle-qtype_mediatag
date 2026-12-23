@@ -157,7 +157,9 @@ $string['keytenth'] = 'Back or forward 0.1 seconds';
 $string['kofnrequired'] = 'Targets needed for full marks (K)';
 $string['kofnrequired_help'] = 'With K of N grading, the number of targets a student must find, with the right tag, for full marks. Finding fewer earns a share: 3 of K = 5 earns 60%.';
 $string['lockspeed'] = 'Keep normal playback speed';
-$string['lockspeed_help'] = 'Hides the speed control and keeps playback at 1.0x, for example in listening exams where slowing down would make the task easier.';
+$string['lockspeed_help'] = 'Hides the speed control and keeps playback at 1.0x, for example in listening exams where slowing down would make the task easier.
+
+The browser enforces this. It guides honest students, but someone who opens the media file directly can play it at any speed.';
 $string['marker'] = 'Marker';
 $string['markingtools'] = 'Marking tools';
 $string['maxmarkers'] = 'Maximum markers';
@@ -165,7 +167,9 @@ $string['maxmarkers_help'] = 'The largest number of markers a student can place.
 $string['maxplays'] = 'Maximum plays';
 $string['maxplays_help'] = 'How often students can play the media. Pausing and resuming, or going back up to 5 seconds, does not count as a new play; going back further does. Unlimited by default.
 
-The count is kept with the response, so it carries over when students move between quiz pages.';
+The count is kept with the response, so it carries over when students move between quiz pages.
+
+The browser counts the plays. The limit guides honest students, but cannot stop someone who opens the media file directly.';
 $string['maxwindow'] = 'Zero-credit window (seconds)';
 $string['maxwindow_help'] = 'For point events: a pin further than this from the event earns nothing. Between the full-credit window and this window, the credit falls evenly from full to nothing.';
 $string['mediaduration'] = 'Media length (seconds)';
@@ -186,7 +190,9 @@ $string['mode_range_notags'] = 'Ranges without tags';
 $string['mode_range_tag'] = 'Range and tag';
 $string['noscript'] = 'This question needs JavaScript. Turn it on in your browser and reload the page.';
 $string['noseekahead'] = 'No skipping ahead on first play';
-$string['noseekahead_help'] = 'During the first play, students cannot jump past the furthest point they have heard. After the media has played to the end once, they can move freely.';
+$string['noseekahead_help'] = 'During the first play, students cannot jump past the furthest point they have heard. After the media has played to the end once, they can move freely.
+
+The browser enforces this. It guides honest students, but cannot stop someone who opens the media file directly.';
 $string['notag'] = 'No tag';
 $string['observation'] = 'Observation';
 $string['outcome'] = 'Result';
@@ -275,7 +281,9 @@ $string['settingwaveformmaxmb_desc'] = 'The editor decodes the media in the brow
 $string['shortcuts'] = 'Keyboard shortcuts';
 $string['shortcutsintro'] = 'The shortcuts work while the focus is inside the player and not in a text field.';
 $string['showtranscript'] = 'Show the interactive transcript';
-$string['showtranscript_help'] = 'When captions are added, show them as a list next to the player. Selecting a line moves the playhead to it.';
+$string['showtranscript_help'] = 'When captions are added, show them as a list next to the player. Selecting a line moves the playhead to it.
+
+While this is off, students of an audio question do not get the captions at all. On video, the captions stay available on the picture.';
 $string['showwaveform'] = 'Show the waveform';
 $string['showwaveform_help'] = 'Draw the loudness of the recording along the timeline, which helps to find speech, pauses and sudden sounds.';
 $string['spanend'] = 'End';

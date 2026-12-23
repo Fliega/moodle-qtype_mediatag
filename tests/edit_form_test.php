@@ -64,6 +64,8 @@ final class edit_form_test extends \advanced_testcase {
         $id = (int)reset($importer->questionids);
         $DB->set_field('qtype_mediatag_tags', 'colorhex', '#009E73', ['questionid' => $id, 'tagno' => 2]);
         $DB->set_field('qtype_mediatag_tags', 'icon', 'star', ['questionid' => $id, 'tagno' => 2]);
+        // Another plugin may have loaded, and so cached, the question when it was created.
+        \question_bank::notify_question_edited($id);
 
         $question = \question_bank::load_question_data($id);
         $question->formoptions = (object)['canedit' => true, 'canmove' => true, 'cansaveasnew' => true, 'repeatelements' => true];
@@ -84,5 +86,35 @@ final class edit_form_test extends \advanced_testcase {
         $this->assertSame('1', $value('spanscoring[3]')['spanweight[3]']);
         $this->assertSame(['#0072B2'], $value('tagrow[0]')['tagcolour[0]']);
         $this->assertSame(['#009E73'], $value('tagrow[2]')['tagcolour[2]']);
+    }
+
+    /**
+     * Tag labels in the list of expected tags are text, also when a stored label holds markup.
+     */
+    public function test_tag_labels_are_escaped_in_the_tag_list(): void {
+        global $DB, $PAGE;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $PAGE->set_url('/question/bank/editquestion/question.php');
+        $course = $this->getDataGenerator()->create_course();
+        $quiz = $this->getDataGenerator()->create_module('quiz', ['course' => $course->id]);
+        $context = \core\context\module::instance((int)$quiz->cmid);
+        $generator = $this->getDataGenerator()->get_plugin_generator('core_question');
+        $category = $generator->create_question_category(['contextid' => $context->id]);
+        $id = (int)$generator->create_question('mediatag', 'range', ['category' => $category->id])->id;
+        $label = '</option></select><img src=x>';
+        $DB->set_field('qtype_mediatag_tags', 'label', $label, ['questionid' => $id, 'tagno' => 1]);
+        \question_bank::notify_question_edited($id);
+
+        $question = \question_bank::load_question_data($id);
+        $question->formoptions = (object)['canedit' => true, 'canmove' => true, 'cansaveasnew' => true, 'repeatelements' => true];
+        $question->beingcopied = false;
+        $contexts = new \core_question\local\bank\question_edit_contexts($context);
+        $form = new \qtype_mediatag_edit_form(new \moodle_url('/'), $question, $category, $contexts);
+        $mform = (new \ReflectionProperty($form, '_form'))->getValue($form);
+        $html = $mform->getElement('spanscoring[0]')->getElements()[0]->toHtml();
+        $this->assertStringNotContainsString('<img', $html);
+        $this->assertStringContainsString(s($label), $html);
+        $this->assertStringContainsString('Stress &amp; tone', $html);
     }
 }

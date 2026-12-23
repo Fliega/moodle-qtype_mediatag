@@ -88,7 +88,7 @@ class restore_qtype_mediatag_plugin extends restore_qtype_plugin {
         $this->insert_once('qtype_mediatag_tags', (object)[
             'questionid' => $questionid,
             'tagno' => $tagno,
-            'label' => core_text::substr((string)($data['label'] ?? ''), 0, 255),
+            'label' => core_text::substr(clean_param((string)($data['label'] ?? ''), PARAM_TEXT), 0, 255),
             'colorhex' => palette::clean_colour((string)($data['colorhex'] ?? ''), $tagno),
             'icon' => palette::clean_icon((string)($data['icon'] ?? ''), $tagno),
         ], ['questionid', 'tagno'], (int)$data['id']);

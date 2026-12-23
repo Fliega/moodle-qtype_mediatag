@@ -97,7 +97,7 @@ final class player implements renderable, templatable {
      */
     private function export_media(): array {
         $media = $this->question->get_media_file();
-        $captions = $this->question->get_captions_file();
+        $captions = $this->question->shows_captions() ? $this->question->get_captions_file() : null;
         $limited = !$this->qa->get_state()->is_finished();
         return [
             'isvideo' => $this->question->mediatype === 'video',

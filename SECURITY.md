@@ -17,8 +17,9 @@ Please don't open a public issue for security problems. Report them privately th
 Include what you found, the Moodle and plugin versions, and the steps to reproduce it.
 
 Answer leaks matter most for this plugin: if a student can see the target events, their timing or the grade of a
-marker before the quiz review settings allow it, or can get around the play limit on the server side, please report it
-here.
+marker before the quiz review settings allow it, or the captions of an audio question whose transcript is switched off,
+please report it here. The playback limits (plays, speed, skipping ahead) work in the browser only: getting around them by
+opening the media file directly is a known limitation, not a vulnerability.
 
 ## What happens next
 

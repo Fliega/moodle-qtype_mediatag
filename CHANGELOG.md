@@ -2,6 +2,14 @@
 
 All notable changes to this plugin are documented here.
 
+## 1.0.1
+
+- Security: the captions of an audio question no longer reach students when "Show the interactive transcript" is off.
+  Until now the page held a link to the file, and so to the full transcript of the recording.
+- Security: tag labels from Moodle XML files and backups are cleaned like those typed into the form, and are escaped in
+  the list of expected tags.
+- The help texts of the playback limits say that the browser enforces them.
+
 ## 1.0.0
 
 - First stable release.

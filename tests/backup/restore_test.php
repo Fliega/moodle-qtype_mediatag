@@ -302,6 +302,7 @@ final class restore_test extends \advanced_testcase {
             '~<interactionmode>range_tag</interactionmode>~' => '<interactionmode>unknown</interactionmode>',
             '~<maxmarkers>20</maxmarkers>~' => '<maxmarkers>99999</maxmarkers>',
             '~\s*<autoweight>0.7\d*</autoweight>~' => '',
+            '~<label>Hesitation</label>~' => '<label>&lt;b&gt;Hesitation&lt;/b&gt;</label>',
             '~<colorhex>\#0072B2</colorhex>~' => '<colorhex>red;}</colorhex>',
             '~<tagno>2</tagno>(\s*<label>)~' => '<tagno>1</tagno>$1',
             '~<startsec>14.2\d*</startsec>~' => '<startsec>-5</startsec>',
