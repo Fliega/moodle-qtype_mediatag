@@ -1,33 +1,116 @@
-# Media annotation (qtype_mediatag)
+# Media annotation question type for Moodle
 
+A question type for timing and spotting tasks in audio and video. Students play a recording, mark the moments or time
+ranges in which events happen, tag each one and, if asked, write an observation.
+
+[![CI](https://github.com/Fliega/moodle-qtype_mediatag/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Fliega/moodle-qtype_mediatag/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Fliega/moodle-qtype_mediatag?include_prereleases&label=release)](https://github.com/Fliega/moodle-qtype_mediatag/releases)
 ![Moodle 4.5 to 5.3](https://img.shields.io/badge/Moodle-4.5%20to%205.3-f98012)
-![PHP 8.1+](https://img.shields.io/badge/PHP-8.1%2B-777bb4)
-![License GPL v3 or later](https://img.shields.io/badge/license-GPL%20v3%2B-blue)
-[![Moodle Plugin CI](https://github.com/Fliega/moodle-qtype_mediatag/actions/workflows/ci.yml/badge.svg)](https://github.com/Fliega/moodle-qtype_mediatag/actions/workflows/ci.yml)
+[![License: GPL v3 or later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
-A Moodle question type for timing and spotting tasks in audio and video. Students play a recording, mark the moments or
-time ranges where events happen, tag each one and, if asked, write an observation. Markers are graded on the server
-against the teacher's target events.
+[Features](#features) · [Grading](#grading) · [Compatibility](#compatibility) · [Installation](#installation) ·
+[Changelog](CHANGELOG.md) · [Support](SUPPORT.md)
 
-![Student player with two tagged markers](docs/screenshots/player.svg)
+![Student player with the waveform, two tagged markers and the marker table](docs/screenshots/player.svg)
 
-## What it does
+## Overview
 
-- **Four interaction modes:** range and tag, point events, ranges without tags, and annotate, tag and critique.
-- **Four grading methods:** temporal overlap (t-IoU) with reaction-time grace buffers, point proximity with linear
-  decay, K of N mastery, and hybrid automatic plus teacher grading for written observations.
-- **Fair scoring:** per-event grace buffers and weights, partial credit for the right moment with the wrong tag, a
-  penalty for stray markers, and distractor events with their own feedback.
-- **Exam controls:** play limit, locked playback speed and no skipping ahead during the first play.
-- **Accessible tags:** a colour-blind safe palette with a shape and a number for every tag.
-- **Portable:** media and WebVTT captions are stored with the question and travel with course backups and
-  Moodle XML export and import.
+Media annotation assesses whether students notice events in a recording and place them correctly in time. Moodle grades
+the markers on the server against the target events of the teacher, with allowances for reaction time and partial credit.
+Written observations can be graded by the teacher in addition.
 
-## Answering a question
+Typical uses are language learning (pronunciation or grammar errors), music theory (chord changes), clinical interviews
+and OSCE reviews, classroom observation in teacher education, sports officiating, hazard perception and film analysis.
 
-Students play the recording with the player's own controls and mark events on the timeline below it: *Set start* and
-*Set end* for ranges, *Drop a pin here* for points. Markers can be dragged on the timeline or typed exactly in the
-table (MM:SS.d or seconds). The keyboard works throughout; the shortcuts apply while the focus is in the player:
+## Features
+
+### Tasks and grading
+
+- Four interaction modes: range and tag, point events, ranges without tags, and annotate, tag and critique
+- Four grading methods: temporal overlap (t-IoU), point proximity, K of N, and hybrid automatic and teacher grading
+- Grace buffers and weights per event, and partial credit for the right moment with the wrong tag
+- Penalty for stray markers, and distractor events with their own feedback
+
+### Player
+
+- Timeline with waveform and draggable markers, and a table for typing exact times
+- Interactive transcript from WebVTT captions, if enabled in the question
+- Playback limits: number of plays, locked playback speed, and no skipping ahead during the first play
+- Review with the markers of the student and the answer key on two tracks. Selecting a marker or event plays that part of
+  the recording.
+
+### Authoring
+
+- Play-and-mark editor for setting events while listening
+- Tag presets for the site and for course categories
+- Media and captions stored with the question, included in course backups and Moodle XML import and export
+
+## Screenshots
+
+The images are drawings of the interface, not screen captures.
+
+**Review with the student track and the answer key**
+
+![Review with the student track and the answer key](docs/screenshots/review.svg)
+
+**Play-and-mark editor**
+
+![Play-and-mark editor above the event rows](docs/screenshots/editor.svg)
+
+## Compatibility
+
+| | |
+| --- | --- |
+| Component | `qtype_mediatag` |
+| Install path | `question/type/mediatag` |
+| Moodle | 4.5 LTS to 5.3 LTS |
+| PHP | 8.1 or later, as required by the Moodle release |
+| Databases | PostgreSQL and MariaDB (tested) |
+| Release | 1.0.1 (stable) |
+| Dependencies | None |
+
+The browser has to support the format of the uploaded recording. MP3, MP4 (H.264) and WebM play in all current browsers.
+
+## Installation
+
+1. Download the ZIP file from the [releases page](https://github.com/Fliega/moodle-qtype_mediatag/releases) and upload it
+   under *Site administration > Plugins > Install plugins*. Alternatively, copy the plugin to `question/type/mediatag`
+   (`public/question/type/mediatag` in Moodle 5.1 and later).
+2. Open *Site administration > Notifications* and complete the installation.
+3. Optional: adjust the defaults for new questions, see [Configuration](#configuration).
+
+To uninstall the plugin, delete all media annotation questions and then use *Site administration > Plugins > Plugins
+overview*. The question type can be disabled without uninstalling it under *Site administration > Plugins > Question
+types > Manage question types*.
+
+## Configuration
+
+*Site administration > Plugins > Question types > Media annotation*. Existing questions keep their own values.
+
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| Minimum overlap for a match | 0.5 | Smallest temporal overlap at which a range counts as a match |
+| Credit with a wrong tag | 0.5 | Share of the credit for the right place with the wrong tag |
+| False-positive penalty | 0.25 | Cost of a marker that matches no target, as a share of the average target weight |
+| Full-credit window | 1 second | Distance within which a point earns full credit |
+| Zero-credit window | 3 seconds | Distance from which a point earns nothing |
+| Maximum markers | 20 | Largest number of markers per response (up to 100) |
+| Largest file decoded for the waveform | 50 MB | Larger files are shown without a waveform. 0 turns decoding off. |
+
+## Usage
+
+### Writing a question
+
+The author uploads the recording and, optionally, WebVTT captions. The play-and-mark editor appears above the event rows.
+While the recording plays, I and O mark the start and end of an event, its edges can be dragged, and the keys 1 to 9
+choose the expected tag. The editor fills in the media length and draws the waveform once, so the browsers of students
+do not decode the recording.
+
+### Answering a question
+
+Students mark events on the timeline below the player: *Set start* and *Set end* for ranges, *Drop a pin here* for
+points. Markers can be dragged on the timeline or typed in the table (MM:SS.d or seconds). The following shortcuts apply
+while the focus is in the player:
 
 | Key | Action |
 | --- | --- |
@@ -39,96 +122,68 @@ table (MM:SS.d or seconds). The keyboard works throughout; the shortcuts apply w
 | 1 to 9 | Choose a tag for the selected marker |
 | Delete | Delete the selected marker |
 
-On review, the student's markers and the answer key appear on two tracks. Selecting a marker or event plays that part
-of the recording.
+### Tag presets
 
-![Review with the student track and the answer key](docs/screenshots/review.svg)
-
-## Writing a question
-
-Upload the recording and, optionally, WebVTT captions. The play-and-mark editor appears above the event rows: play the
-recording, press I and O to mark each event, drag the edges to fine-tune, and press 1 to 9 for the expected tag. The
-editor fills in the media length and draws the waveform once, so students do not decode the recording.
-
-![Play-and-mark editor](docs/screenshots/editor.svg)
+Tag presets are reusable tag sets, for example *Phonetic errors* or *Clinical communication*. Site presets are managed
+under *Site administration > Plugins > Question types > Media annotation tag presets (site)*, category presets in the
+*More* menu of the category (*Media annotation tag presets*). In the question editor, teachers copy the tags of a preset
+into the question or save the tags of the question as a new preset. Presets are copies: changing or deleting one never
+changes existing questions. Presets of a deleted category are removed with it.
 
 ## Grading
 
 | Method | Modes | Score per event |
 | --- | --- | --- |
-| Temporal overlap (t-IoU) | Ranges | Overlap divided by union, after boundaries within the event's grace buffer snap to it. Below the minimum overlap the marker does not count. |
-| Point proximity | Points | Full credit inside the strict window, falling linearly to nothing at the maximum window. |
-| K of N | All | Full marks once K events are identified with the right tag, otherwise identified / K. |
-| Hybrid | Critique | t-IoU for placement and tags, scaled by the automatic share; the teacher adds the mark for the observations. |
+| Temporal overlap (t-IoU) | Ranges | Overlap divided by union, after boundaries within the grace buffer of the event snap to it. Below the minimum overlap, the marker does not count. Optionally, every match earns full credit. |
+| Point proximity | Points | Full credit inside the full-credit window, falling linearly to nothing at the zero-credit window. The grace buffer of the event is added to both. |
+| K of N | All | Full marks once K events are identified with the right tag, otherwise identified / K. Each stray marker takes off the false-positive penalty / K. |
+| Hybrid | Critique | t-IoU for placement and tags, scaled by the automatic share, as a suggested mark. The teacher adds the mark for the observations. |
 
-Markers and events are paired one to one, best fit first. The question mark is
-`(sum of weight x score x tag factor - stray markers x penalty x average weight) / sum of weights`, kept between 0
-and 1. The tag factor is 1 for the right tag and the wrong-tag credit otherwise.
-
-## Use cases
-
-Language learning (pronunciation or grammar errors), music theory (chord changes), clinical interviews and OSCE
-reviews, classroom observation in teacher education, sports officiating, hazard perception and film analysis.
-
-## Requirements
-
-- Moodle 4.5 LTS to 5.3
-- PHP 8.1 or later (as required by your Moodle version)
-- A browser that plays the uploaded format (MP3, MP4/H.264 and WebM play in all current browsers)
-
-## Installation
-
-1. Copy the plugin to `question/type/mediatag` in your Moodle code (Moodle 5.1 and later: `public/question/type/mediatag`),
-   or install the release zip under *Site administration > Plugins > Install plugins*.
-2. Visit *Site administration > Notifications* to finish the installation.
-3. Optionally adjust the defaults for new questions under *Site administration > Plugins > Question types > Media
-   annotation*.
-
-To uninstall, delete all media annotation questions, then uninstall the plugin under *Site administration > Plugins >
-Plugins overview*. The question type can be disabled under *Site administration > Plugins > Question types > Manage
-question types* without uninstalling it.
-
-## Tag presets
-
-Tag presets are reusable tag sets, for example *Phonetic errors* or *Clinical communication*. Site presets are managed
-under *Site administration > Plugins > Question types > Media annotation tag presets (site)*; category presets from
-the category's *More* menu (*Media annotation tag presets*). In the question editor, teachers pick a preset to copy its
-tags into the question, or save the question's tags as a new preset. Presets are copies: changing or deleting one never
-changes existing questions. Presets of a deleted category are removed with it.
+Markers and events are paired one to one, best fit first. Except for K of N, the question mark is
+`(sum of weight x score x tag factor - stray markers x penalty x average weight) / sum of weights`, kept between 0 and 1.
+The tag factor is 1 for the right tag and the wrong-tag credit otherwise. Markers on distractors count as stray markers.
 
 ## Capabilities
 
-| Capability | Default | Purpose |
+| Capability | Default roles | Purpose |
 | --- | --- | --- |
 | `qtype/mediatag:managepresets` | Manager | Manage the tag presets of the site or a course category |
 
-## Privacy
+The plugin has no web services.
 
-Responses are stored by the Moodle question engine and covered by its privacy provider. This plugin stores who last
-changed each tag preset and the defaults a teacher last used for new questions (user preferences). Both are exported on
-request. Because presets are shared, deleting a user's data keeps the preset and removes the link to the user.
+## Security and privacy
 
-## Limitations
+- Responses are stored by the Moodle question engine and covered by its privacy provider.
+- The plugin stores who last changed each tag preset, and the defaults a teacher last used for new questions (user
+  preferences). Both are exported on request. Because presets are shared, deleting the data of a user keeps the preset
+  and removes the link to the user.
+- Captions of an audio question are not sent to students when the interactive transcript is turned off.
 
-- Playback limits guide honest students. They cannot stop someone from downloading the file or recording the sound.
-- With hybrid grading, Moodle's manual grading behaviour hides all automatic feedback from students, as for essays;
-  students see the teacher's comment and mark.
+## Backup and restore
+
+Backups contain the options, tags, events, media, captions, feedback and hints. Student attempts keep their markers and
+play counts. Restoring into the same site reuses shared questions that have not changed.
+
+## Accessibility
+
+The player and the marker table work with the keyboard, and changes are announced to screen readers. Tags use a
+colour-blind safe palette and carry a shape and a number in addition to the colour.
+
+## Known limitations
+
+- The browser enforces the playback limits. They cannot stop someone from downloading the file or recording the sound.
+- With hybrid grading, the manual grading behaviour of Moodle hides all automatic feedback from students, as for essays.
+  Students see the comment and mark of the teacher.
 - The Moodle app shows these questions as not supported.
 
-## Testing
+## Support and contributing
 
-PHPUnit covers the graders, the response parser, the question and question type classes, attempts with the deferred,
-interactive, immediate and manual behaviours, backup and restore, presets, privacy and the renderer. Behat covers
-creating a question with a recording, answering with the player, review, presets and course backup. Both run in
-GitHub Actions on every supported Moodle version with `moodle-plugin-ci`.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md). Security problems: see [SECURITY.md](SECURITY.md).
+- Questions, bug reports and feature requests: [SUPPORT.md](SUPPORT.md)
+- Security problems: [SECURITY.md](SECURITY.md)
+- Development and pull requests: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Version history: [CHANGELOG.md](CHANGELOG.md)
 
 ## License
 
-Copyright 2026 [Fliega](https://github.com/Fliega). Released under the
-[GNU General Public License v3 or later](LICENSE).
-
-Use at your own risk.
+Copyright 2026 [Fliega](https://github.com/Fliega). Licensed under the [GNU General Public License v3 or later](LICENSE).
+Provided without warranty; use at your own risk.
