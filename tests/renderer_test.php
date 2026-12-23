@@ -140,6 +140,24 @@ final class renderer_test extends \qbehaviour_walkthrough_test_base {
     }
 
     /**
+     * The captions of an audio question are in the page only together with the transcript.
+     */
+    public function test_captions_follow_the_transcript_setting(): void {
+        foreach ([['audio', true, true], ['audio', false, false], ['video', false, true]] as [$type, $transcript, $expected]) {
+            $question = \question_bank::load_question($this->ids['range']);
+            $this->assertNotNull($question->get_captions_file());
+            $question->mediatype = $type;
+            $question->showtranscript = $transcript;
+            $this->start_attempt_at_question($question, 'deferredfeedback', 2);
+            $this->render();
+            $this->assertSame($expected, str_contains($this->currentoutput, '<track'));
+            $this->assertSame($expected, str_contains($this->currentoutput, '/captions/'));
+            $this->assertSame($transcript, str_contains($this->currentoutput, 'data-qmtag-region="transcript"'));
+            $this->assertStringContainsString('/media/', $this->currentoutput);
+        }
+    }
+
+    /**
      * Settings in the page.
      *
      * @param string $html Rendered question.

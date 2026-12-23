@@ -390,7 +390,8 @@ class qtype_mediatag_edit_form extends question_edit_form {
         $tagchoices = [0 => get_string('anytag', 'qtype_mediatag')];
         $labels = [];
         foreach ($this->question->options->tags ?? [] as $tag) {
-            $labels[(int)$tag->tagno] = $tag->label;
+            // Option texts are printed as HTML.
+            $labels[(int)$tag->tagno] = s($tag->label);
         }
         for ($i = 1; $i <= palette::MAXTAGS; $i++) {
             $tagchoices[$i] = isset($labels[$i]) ? get_string('tagnolabel', 'qtype_mediatag', ['no' => $i, 'label' => $labels[$i]])
@@ -718,7 +719,7 @@ class qtype_mediatag_edit_form extends question_edit_form {
         foreach ($tagrows as $row => $label) {
             $key = core_text::strtolower($label);
             if (isset($seen[$key])) {
-                $errors['tagrow[' . ($row - 1) . ']'] = get_string('errorduplicatetag', 'qtype_mediatag', $label);
+                $errors['tagrow[' . ($row - 1) . ']'] = get_string('errorduplicatetag', 'qtype_mediatag', s($label));
             }
             $seen[$key] = true;
         }

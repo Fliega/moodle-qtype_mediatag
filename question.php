@@ -371,6 +371,9 @@ class qtype_mediatag_question extends question_graded_automatically {
 
     #[\Override]
     public function check_file_access($qa, $options, $component, $filearea, $args, $forcedownload) {
+        if ($component === 'qtype_mediatag' && $filearea === 'captions' && !$this->shows_captions()) {
+            return false;
+        }
         if ($component === 'qtype_mediatag' && ($filearea === 'media' || $filearea === 'captions')) {
             // The media is part of the question text: anyone who can see the question can play it.
             return (int)reset($args) === (int)$this->id;
@@ -409,6 +412,17 @@ class qtype_mediatag_question extends question_graded_automatically {
      */
     public function get_captions_file(): ?stored_file {
         return $this->get_area_file('captions');
+    }
+
+    /**
+     * Whether students may have the captions.
+     *
+     * A video shows them on the picture. An audio player does not, so there they only serve the transcript.
+     *
+     * @return bool
+     */
+    public function shows_captions(): bool {
+        return $this->mediatype === 'video' || $this->showtranscript;
     }
 
     /**

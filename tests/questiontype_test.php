@@ -178,6 +178,16 @@ final class questiontype_test extends \advanced_testcase {
     }
 
     /**
+     * Labels that do not come from the form, as in an import, are stored without markup.
+     */
+    public function test_tag_labels_are_cleaned(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $data = $this->create('range', ['taglabel' => ['Hesitation<img src=x>', '<b>Stress</b> & tone']]);
+        $this->assertSame(['Hesitation', 'Stress & tone'], array_column(array_values($data->options->tags), 'label'));
+    }
+
+    /**
      * Questions without tags store none, whatever the form sent.
      */
     public function test_notags_mode_stores_no_tags(): void {

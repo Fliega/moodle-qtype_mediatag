@@ -212,5 +212,13 @@ final class question_test extends \advanced_testcase {
         $this->assertTrue($question->check_file_access($qa, $options, 'qtype_mediatag', 'captions', [42], false));
         $this->assertFalse($question->check_file_access($qa, $options, 'qtype_mediatag', 'media', [43], false));
         $this->assertFalse($question->check_file_access($qa, $options, 'qtype_mediatag', 'other', [42], false));
+
+        // Without the transcript, an audio player has no use for the captions. A video shows them.
+        $question->showtranscript = false;
+        $this->assertTrue($question->check_file_access($qa, $options, 'qtype_mediatag', 'media', [42], false));
+        $this->assertFalse($question->check_file_access($qa, $options, 'qtype_mediatag', 'captions', [42], false));
+        $question->mediatype = 'video';
+        $this->assertTrue($question->check_file_access($qa, $options, 'qtype_mediatag', 'captions', [42], false));
+        $this->assertFalse($question->check_file_access($qa, $options, 'qtype_mediatag', 'captions', [43], false));
     }
 }

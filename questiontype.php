@@ -198,7 +198,8 @@ class qtype_mediatag extends question_type {
         $records = [];
         $tagno = 0;
         foreach ($question->taglabel ?? [] as $row => $label) {
-            $label = trim((string)$label);
+            // Imported questions do not pass the cleaning of the form.
+            $label = trim(clean_param((string)$label, PARAM_TEXT));
             if ($label === '' || $tagno >= palette::MAXTAGS) {
                 continue;
             }
