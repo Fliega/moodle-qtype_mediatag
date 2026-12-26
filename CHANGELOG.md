@@ -2,6 +2,19 @@
 
 All notable changes to this plugin are documented here.
 
+## 1.0.2
+
+- Fixed: observations of students were cut at a "<", as in "Rate <90 per minute", in the review and the
+  reports. The full text was stored and is shown now, also for earlier attempts.
+- Fixed: feedback for events was cut at a "<" when the question was saved, restored or imported.
+- Fixed: "Fill in correct responses" in the preview was marked as partly right for events with times such as 14.123
+  seconds and no grace buffer, because answers were rounded to hundredths of a second. Students still mark in tenths of
+  a second, so give events a grace buffer. Marks of earlier answers do not change.
+- Fixed: attempts are no longer regraded with a version that has another mode or whose tags changed places, because
+  markers would have taken on the tag that is now in that place. Renaming tags and adding one at the end is possible.
+- Fixed: on tablets and narrow windows, the table of markers made the question wider than the others, and on tablets
+  wider than the page. The table scrolls in its own frame now.
+
 ## 1.0.1
 
 - Security: the captions of an audio question no longer reach students when "Show the interactive transcript" is off.

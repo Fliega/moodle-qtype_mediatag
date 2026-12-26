@@ -26,6 +26,7 @@ use qtype_mediatag\grading\marker_outcome;
 use qtype_mediatag\grading\result;
 use qtype_mediatag\grading\span;
 use qtype_mediatag\local\palette;
+use qtype_mediatag\local\plain_text;
 use qtype_mediatag\local\timeutil;
 
 /**
@@ -229,6 +230,6 @@ final class review_tracks implements renderable, templatable {
      * @return string
      */
     private function plain(string $text): string {
-        return format_string($text, true, ['escape' => false]);
+        return plain_text::format($text);
     }
 }

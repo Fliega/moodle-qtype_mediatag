@@ -27,6 +27,7 @@ use qtype_mediatag\grading\config;
 use qtype_mediatag\grading\span;
 use qtype_mediatag\local\options_helper;
 use qtype_mediatag\local\palette;
+use qtype_mediatag\local\plain_text;
 use qtype_mediatag\local\preset_manager;
 use qtype_mediatag\local\timeutil;
 
@@ -301,7 +302,7 @@ class qtype_mediatag extends question_type {
             'gracebuffer' => max(0.0, round(options_helper::number($question->spangrace[$row] ?? 0), 3)),
             'tagno' => $tagmap[(int)($question->spantag[$row] ?? 0)] ?? 0,
             'weight' => $weight,
-            'feedback' => clean_param(trim((string)($question->spanfeedback[$row] ?? '')), PARAM_TEXT),
+            'feedback' => plain_text::clean(trim((string)($question->spanfeedback[$row] ?? ''))),
         ];
     }
 

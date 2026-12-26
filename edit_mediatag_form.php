@@ -443,7 +443,7 @@ class qtype_mediatag_edit_form extends question_edit_form {
             'spangrace' => ['type' => PARAM_RAW_TRIMMED, 'default' => '0'],
             'spantag' => ['type' => PARAM_INT],
             'spanweight' => ['type' => PARAM_RAW_TRIMMED, 'default' => '1'],
-            'spanfeedback' => ['type' => PARAM_TEXT],
+            'spanfeedback' => ['type' => PARAM_RAW_TRIMMED],
             'spantiming' => ['helpbutton' => ['spantiming', 'qtype_mediatag']],
         ];
         $existing = count($this->question->options->spans ?? []);

@@ -321,6 +321,11 @@
 }
 
 /* Tables. */
+/* Lets the marker table scroll in its frame instead of widening the question. */
+.que.mediatag .content {
+    min-width: 0;
+}
+
 .qmtag-tablewrap {
     overflow-x: auto;
 }
@@ -334,7 +339,7 @@
     box-shadow: inset 3px 0 0 var(--qmtag-accent);
 }
 
-.qmtag-table .qmtag-timeinput {
+.que.mediatag .qmtag-table .qmtag-timeinput {
     width: 6.5rem;
     font-variant-numeric: tabular-nums;
 }

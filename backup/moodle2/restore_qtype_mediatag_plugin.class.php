@@ -26,6 +26,7 @@
 use qtype_mediatag\grading\span;
 use qtype_mediatag\local\options_helper;
 use qtype_mediatag\local\palette;
+use qtype_mediatag\local\plain_text;
 
 /**
  * Restores options, tags and spans of media annotation questions.
@@ -117,7 +118,7 @@ class restore_qtype_mediatag_plugin extends restore_qtype_plugin {
             'gracebuffer' => $this->seconds($data['gracebuffer'] ?? 0),
             'tagno' => min(palette::MAXTAGS, max(0, (int)($data['tagno'] ?? 0))),
             'weight' => $type === span::TYPE_TARGET ? max(0.001, $this->seconds($data['weight'] ?? 1)) : 0,
-            'feedback' => clean_param((string)($data['feedback'] ?? ''), PARAM_TEXT),
+            'feedback' => plain_text::clean((string)($data['feedback'] ?? '')),
         ], ['questionid', 'spanno'], (int)$data['id']);
     }
 

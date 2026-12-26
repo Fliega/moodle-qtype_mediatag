@@ -64,7 +64,7 @@ final class response_parser_test extends \basic_testcase {
      */
     public function test_cleaning(): void {
         $markers = self::parse([
-            ['start' => -5, 'end' => 2.3456],
+            ['start' => -5, 'end' => 2.34567],
             ['start' => 50, 'end' => 45],
             ['start' => 55, 'end' => 999],
             ['start' => 'abc', 'end' => 3],
@@ -75,7 +75,7 @@ final class response_parser_test extends \basic_testcase {
             ['start' => 10, 'end' => 11, 'tag' => 'x'],
         ]);
         $this->assertSame([
-            ['start' => 0.0, 'end' => 2.35, 'tag' => 0, 'note' => ''],
+            ['start' => 0.0, 'end' => 2.346, 'tag' => 0, 'note' => ''],
             ['start' => 7.0, 'end' => 7.0, 'tag' => 0, 'note' => ''],
             ['start' => 8.0, 'end' => 9.0, 'tag' => 0, 'note' => ''],
             ['start' => 10.0, 'end' => 11.0, 'tag' => 0, 'note' => ''],
@@ -88,11 +88,14 @@ final class response_parser_test extends \basic_testcase {
      * What each mode keeps: points collapse, tags and notes only where the mode uses them.
      */
     public function test_modes(): void {
-        $data = [['start' => 5, 'end' => 9, 'tag' => 1, 'note' => ' <b>Rising</b> tone ']];
+        $data = [['start' => 5, 'end' => 9, 'tag' => 1, 'note' => ' Rate <90, "slow" & steady: p<0.05 in <b>all</b> ']];
         $this->assertSame(['start' => 5.0, 'end' => 5.0, 'tag' => 1, 'note' => ''], self::parse($data, config::MODE_POINT)[1]);
         $this->assertSame(0, self::parse($data, config::MODE_RANGE_NOTAGS)[1]['tag']);
         $this->assertSame('', self::parse($data)[1]['note']);
-        $this->assertSame('Rising tone', self::parse($data, config::MODE_RANGE_CRITIQUE)[1]['note']);
+        $this->assertSame(
+            'Rate <90, "slow" & steady: p<0.05 in <b>all</b>',
+            self::parse($data, config::MODE_RANGE_CRITIQUE)[1]['note']
+        );
         $long = [['start' => 5, 'end' => 9, 'note' => str_repeat('a', 3000)]];
         $this->assertSame(response_parser::MAXNOTELENGTH, strlen(self::parse($long, config::MODE_RANGE_CRITIQUE)[1]['note']));
     }
@@ -125,7 +128,7 @@ final class response_parser_test extends \basic_testcase {
         $this->assertSame('', response_parser::encode([]));
         $markers = [1 => new marker(1, 1.234, 2, 1, 'Café')];
         $json = response_parser::encode($markers);
-        $this->assertSame('[{"start":1.23,"end":2.0,"tag":1,"note":""}]', response_parser::encode(
+        $this->assertSame('[{"start":1.234,"end":2.0,"tag":1,"note":""}]', response_parser::encode(
             (new response_parser(config::MODE_RANGE_TAG, [1], 5, 0))->parse($json)
         ));
         $this->assertStringContainsString('Café', $json);
