@@ -75,8 +75,8 @@ The browser has to support the format of the uploaded recording. MP3, MP4 (H.264
 
 | What | How much, version 1.0.2 |
 | --- | --- |
-| Unit tests | 115 tests with 689 checks, on Moodle 4.5 (PostgreSQL) and 5.3 (PostgreSQL, MariaDB) |
-| Browser tests | 7 scenarios with 105 steps in Chrome on Moodle 5.3 |
+| Unit tests | 116 tests with 694 checks, on Moodle 4.5 (PostgreSQL) and 5.3 (PostgreSQL, MariaDB) |
+| Browser tests | 8 scenarios with 129 steps in Chrome on Moodle 5.3 |
 | Trial with realistic data | 300 students, 9 questions of all modes, two quizzes with about 300 attempts each: marks, reports, regrading, backup and two restores, copy, course reset and deletion of personal data |
 | Update | Update from 1.0.1 with 298 attempts per quiz: marks and texts compared before and after, no mark changed, only cut observations became whole |
 | Security | Tag presets, editing forms, reports and manual grading opened with different roles; broken, invented and very large answers sent to the site |

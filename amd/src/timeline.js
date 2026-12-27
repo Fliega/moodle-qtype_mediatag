@@ -24,11 +24,8 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import {clamp, format, tenth} from 'qtype_mediatag/timeutil';
+import {clamp, format, MINLENGTH, tenth} from 'qtype_mediatag/timeutil';
 import {fill, region, shape} from 'qtype_mediatag/dom';
-
-/** @type {Number} Shortest range in seconds. */
-export const MINLENGTH = 0.1;
 
 /**
  * Keep receiving the moves of a pointer while it is pressed.

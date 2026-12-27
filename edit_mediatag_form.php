@@ -568,8 +568,8 @@ class qtype_mediatag_edit_form extends question_edit_form {
             $start = (float)$record->startsec;
             $end = (float)$record->endsec;
             $question->spantype[$i] = $record->spantype;
-            $question->spanstart[$i] = timeutil::format($start);
-            $question->spanend[$i] = ($point && $end === $start) ? '' : timeutil::format($end);
+            $question->spanstart[$i] = timeutil::format_exact($start);
+            $question->spanend[$i] = ($point && $end === $start) ? '' : timeutil::format_exact($end);
             $question->spangrace[$i] = format_float((float)$record->gracebuffer, -1);
             $question->spantag[$i] = (int)$record->tagno;
             $question->spanweight[$i] = format_float((float)$record->weight, -1);

@@ -85,6 +85,9 @@ Cases marked (automatic) are also covered by a unit or browser test. Try them by
 - [ ] TP-28 Question 9 "Critique": write `Rate <90 per minute, "slow" & steady: p<0.05` as observation. The whole text
   appears in the review, the reports and the manual grading. (automatic)
 - [ ] TP-29 Type "abc", "-5" and "99:99" as time. The field returns to the last valid time. "3.5" becomes 00:03.5.
+- [ ] TP-32 Question 2: *Set start*, then *Set end* without moving, and once more after *Back 1 second*. No marker appears,
+  the line below the player says that the end must come after the start. *Forward 1 second* twice and *Set end* then
+  finish the marker. (automatic)
 - [ ] TP-30 Leave the page and return, then reload. All markers and observations are there.
 - [ ] TP-31 Quiz "several tries": one right and one wrong marker, *Check*, *Try again*. The markers can be changed.
   (automatic)
@@ -109,6 +112,9 @@ Cases marked (automatic) are also covered by a unit or browser test. Try them by
 - [ ] TP-52 Edit and save each of the 9 questions without a change. The XML export is the same as before.
 - [ ] TP-53 As administrator, add a tag preset for the site, use it in a question, change and delete it. The question
   keeps its tags. (automatic)
+- [ ] TP-56 Edit a preset with own colours and icons, change only its name, save and open it again. Colours and icons are
+  the same. (automatic)
+- [ ] TP-57 In the editing form of a question, *Set start* and *Set end* at the same place. No row is filled in.
 - [ ] TP-54 Open the page of the presets as teacher of a course, as student and without a login. Only people with the
   permission to manage presets get it.
 - [ ] TP-55 Open a question as `...tutor`. The editing form is refused.
