@@ -25,10 +25,10 @@
  */
 
 import {markFormAsDirty} from 'core_form/changechecker';
-import {clamp, format, parse, tenth} from 'qtype_mediatag/timeutil';
+import {clamp, format, MINLENGTH, parse, tenth} from 'qtype_mediatag/timeutil';
 import {action, announce, fill, isTyping, readConfig, region} from 'qtype_mediatag/dom';
 import Player from 'qtype_mediatag/player';
-import Timeline, {MINLENGTH} from 'qtype_mediatag/timeline';
+import Timeline from 'qtype_mediatag/timeline';
 import {init as initTranscript} from 'qtype_mediatag/transcript';
 import {draw} from 'qtype_mediatag/waveform_core';
 

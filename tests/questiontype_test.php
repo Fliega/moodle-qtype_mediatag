@@ -153,7 +153,7 @@ final class questiontype_test extends \advanced_testcase {
             'spangrace' => ['-1', '', '0', '0,5'],
             'spantag' => ['3', '0', '1', '1'],
             'spanweight' => ['2', '1', '5', '0'],
-            'spanfeedback' => ['<b>Good</b>', '', '', ''],
+            'spanfeedback' => ['<b>Good</b>, but p<0.05 & "n<x"', '', '', ''],
         ]);
         $tags = array_values($data->options->tags);
         $this->assertSame(['Hesitation', 'Stress'], array_column($tags, 'label'));
@@ -166,7 +166,7 @@ final class questiontype_test extends \advanced_testcase {
         // Row 3 of the tag form is tag 2 once the blank row is gone.
         $this->assertEquals(2, $spans[0]->tagno);
         $this->assertEquals(0, $spans[0]->gracebuffer);
-        $this->assertSame('Good', $spans[0]->feedback);
+        $this->assertSame('Good, but p<0.05 & "n<x"', $spans[0]->feedback);
         // Start and end are put in order; distractors carry no weight.
         $this->assertEquals(60, $spans[1]->startsec);
         $this->assertEquals(62.5, $spans[1]->endsec);

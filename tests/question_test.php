@@ -18,6 +18,7 @@ declare(strict_types=1);
 
 namespace qtype_mediatag;
 
+use qtype_mediatag\grading\span;
 use qtype_mediatag_test_helper as helper;
 use test_question_maker;
 
@@ -154,6 +155,41 @@ final class question_test extends \advanced_testcase {
         $this->assertFalse($range->is_hybrid());
         $qa = new \question_attempt($range, 0);
         $this->assertInstanceOf(\qbehaviour_deferredfeedback::class, $range->make_behaviour($qa, 'deferredfeedback'));
+    }
+
+    /**
+     * The right answer earns full marks also when an event is not on a full tenth of a second.
+     */
+    public function test_right_answer_of_precise_events(): void {
+        $question = test_question_maker::make_question('mediatag', 'range');
+        $question->targets = [1 => new span(1, span::TYPE_TARGET, 14.123, 19.877, 0.0, 1, 1.0, '')];
+        $this->assertSame(1.0, $question->grade_response($question->get_correct_response())[0]);
+    }
+
+    /**
+     * Markers hold tag numbers: regrading is refused when tags changed places or the mode changed, not after a new name.
+     */
+    public function test_regrade_with_changed_tags(): void {
+        $question = test_question_maker::make_question('mediatag', 'range');
+        $labels = fn(string ...$labels): array => array_map(
+            fn(string $label): \stdClass => (object)['label' => $label],
+            array_combine(range(1, count($labels)), $labels)
+        );
+        $other = clone $question;
+        $this->assertNull($other->validate_can_regrade_with_other_version($question));
+        $other->tags = $labels('Hesitation', 'Emphasis', 'Breath');
+        $this->assertNull($other->validate_can_regrade_with_other_version($question));
+        foreach ([$labels('Stress & tone', 'Hesitation'), $labels('Breath', 'Hesitation', 'Stress & tone')] as $moved) {
+            $other->tags = $moved;
+            $issue = get_string('regradeissuetags', 'qtype_mediatag');
+            $this->assertSame($issue, $other->validate_can_regrade_with_other_version($question));
+            $this->assertSame($issue, $question->validate_can_regrade_with_other_version($other));
+        }
+        $point = test_question_maker::make_question('mediatag', 'point');
+        $this->assertSame(
+            get_string('regradeissuemode', 'qtype_mediatag'),
+            $point->validate_can_regrade_with_other_version($question)
+        );
     }
 
     /**

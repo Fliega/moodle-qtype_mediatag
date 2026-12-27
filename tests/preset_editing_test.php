@@ -109,6 +109,42 @@ final class preset_editing_test extends \advanced_testcase {
     }
 
     /**
+     * The form of a preset shows the stored colours and icons, and saving it without a change keeps them.
+     */
+    public function test_edit_preset_keeps_colours_and_icons(): void {
+        $id = preset_manager::create($this->categorycontext, 'Own colours', [
+            ['label' => 'Stress', 'colorhex' => '#009E73', 'icon' => 'star'],
+            ['label' => 'Pause', 'colorhex' => '#000000', 'icon' => 'circle'],
+        ]);
+        $before = preset_manager::get($id);
+        $form = new form\preset_form(null, ['tagcount' => 2]);
+        $form->set_preset($before);
+        $fields = [];
+        parse_str(http_build_query($this->shown_values($form), '', '&'), $fields);
+        $tags = preset_manager::tags_from_form((object)$fields);
+        preset_manager::update($id, 'Own colours', $tags);
+        $this->assertEquals($before->tags, preset_manager::get($id)->tags);
+    }
+
+    /**
+     * Values of all tag fields of a form.
+     *
+     * @param \moodleform $form Form.
+     * @return string[] Values by full name.
+     */
+    private function shown_values(\moodleform $form): array {
+        $quickform = (new \ReflectionProperty(\moodleform::class, '_form'))->getValue($form);
+        $values = [];
+        foreach (range(0, 1) as $row) {
+            foreach ($quickform->getElement("tagrow[$row]")->getElements() as $element) {
+                $value = $element->getValue();
+                $values[$element->getName()] = (string)(is_array($value) ? reset($value) : $value);
+            }
+        }
+        return $values;
+    }
+
+    /**
      * Applying a preset adds rows for its tags and fills them in.
      */
     public function test_apply_preset(): void {

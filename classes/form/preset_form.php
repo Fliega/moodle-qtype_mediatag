@@ -133,6 +133,9 @@ class preset_form extends \moodleform {
             $data->taglabel[$i] = $tag->label;
             $data->tagcolour[$i] = $tag->colorhex;
             $data->tagicon[$i] = $tag->icon;
+            // The defaults of these fields are kept under their full names and win over the lists.
+            $data->{"tagcolour[$i]"} = $tag->colorhex;
+            $data->{"tagicon[$i]"} = $tag->icon;
         }
         $this->set_data($data);
     }

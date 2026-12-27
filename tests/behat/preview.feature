@@ -50,6 +50,26 @@ Feature: Answer a media annotation question with the player
     And I should see "Pause before the answer"
 
   @javascript
+  Scenario: The end of a marker has to come after its start
+    Given I am on the "Interview" "core_question > preview" page logged in as "teacher"
+    And I wait until "Forward 1 second" "button" exists
+    And I press "Forward 1 second"
+    And I press "Forward 1 second"
+    When I press "Set start"
+    And I press "Set end"
+    Then I should see "The end must come after the start."
+    And "//input[@aria-label='End of marker 1']" "xpath_element" should not exist
+    And I press "Back 1 second"
+    And I press "Set end"
+    And I should see "The end must come after the start."
+    And "//input[@aria-label='End of marker 1']" "xpath_element" should not exist
+    And I press "Forward 1 second"
+    And I press "Forward 1 second"
+    And I press "Set end"
+    And the field with xpath "//input[@aria-label='Start of marker 1']" matches value "00:02.0"
+    And the field with xpath "//input[@aria-label='End of marker 1']" matches value "00:03.0"
+
+  @javascript
   Scenario: Drop a pin near the event
     Given I am on the "Whistles" "core_question > preview" page logged in as "teacher"
     And I wait until "Forward 1 second" "button" exists

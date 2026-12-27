@@ -2,6 +2,28 @@
 
 All notable changes to this plugin are documented here.
 
+## 1.0.2
+
+- Fixed: observations of students were cut at a "<", as in "Rate <90 per minute", in the review and the
+  reports. The full text was stored and is shown now, also for earlier attempts.
+- Fixed: feedback for events was cut at a "<" when the question was saved, restored or imported.
+- Fixed: "Fill in correct responses" in the preview was marked as partly right for events with times such as 14.123
+  seconds and no grace buffer, because answers were rounded to hundredths of a second. Students still mark in tenths of
+  a second, so give events a grace buffer. Marks of earlier answers do not change.
+- Fixed: attempts are no longer regraded with a version that has another mode or whose tags changed places, because
+  markers would have taken on the tag that is now in that place. Renaming tags and adding one at the end is possible.
+- Fixed: editing a tag preset showed the standard colours and icons instead of the saved ones, and saving replaced them,
+  even when only the name was changed. Questions that already use the preset keep their own copy. A preset that was
+  edited before does not show what it had: please check its colours and icons.
+- Fixed: "Set end" at or before the start created a marker without a length or one that ran backwards, for students and
+  in the editing form. The message "The end must come after the start" appears now and the start stays set. Stored
+  answers are not touched and keep their marks.
+- Fixed: opening and saving a question rounded the times of its events to tenths of a second, so an imported event at
+  14.123 seconds moved to 14.1. The form shows all digits now.
+- Fixed: on tablets and narrow windows, the table of markers made the question wider than the others, and on tablets
+  wider than the page. The table scrolls in its own frame now.
+- Fixed: on Moodle 4.5, the introduction on the page for tag presets was black instead of grey.
+
 ## 1.0.1
 
 - Security: the captions of an audio question no longer reach students when "Show the interactive transcript" is off.

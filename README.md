@@ -8,7 +8,7 @@ ranges in which events happen, tag each one and, if asked, write an observation.
 ![Moodle 4.5 to 5.3](https://img.shields.io/badge/Moodle-4.5%20to%205.3-f98012)
 [![License: GPL v3 or later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
-[Features](#features) · [Grading](#grading) · [Compatibility](#compatibility) · [Installation](#installation) ·
+[Features](#features) · [Grading](#grading) · [Compatibility](#compatibility) · [Quality](#quality) · [Installation](#installation) ·
 [Changelog](CHANGELOG.md) · [Support](SUPPORT.md)
 
 ![Student player with the waveform, two tagged markers and the marker table](docs/screenshots/player.svg)
@@ -66,10 +66,25 @@ The images are drawings of the interface, not screen captures.
 | Moodle | 4.5 LTS to 5.3 LTS |
 | PHP | 8.1 or later, as required by the Moodle release |
 | Databases | PostgreSQL and MariaDB (tested) |
-| Release | 1.0.1 (stable) |
+| Release | 1.0.2 (stable) |
 | Dependencies | None |
 
 The browser has to support the format of the uploaded recording. MP3, MP4 (H.264) and WebM play in all current browsers.
+
+## Quality
+
+| What | How much, version 1.0.2 |
+| --- | --- |
+| Unit tests | 116 tests with 694 checks, on Moodle 4.5 (PostgreSQL) and 5.3 (PostgreSQL, MariaDB) |
+| Browser tests | 8 scenarios with 129 steps in Chrome on Moodle 5.3 |
+| Trial with realistic data | 300 students, 9 questions of all modes, two quizzes with about 300 attempts each: marks, reports, regrading, backup and two restores, copy, course reset and deletion of personal data |
+| Update | Update from 1.0.1 with 298 attempts per quiz: marks and texts compared before and after, no mark changed, only cut observations became whole |
+| Security | Tag presets, editing forms, reports and manual grading opened with different roles; broken, invented and very large answers sent to the site |
+
+Not tested: Safari, video files longer than a minute, screen readers in this version, and more than 300 students at the
+same moment. The figures do not replace a trial on your own site. The [test
+plan](https://github.com/Fliega/moodle-qtype_mediatag/blob/main/docs/TEST_PLAN.md) describes all cases, the test data
+and the measured times.
 
 ## Installation
 

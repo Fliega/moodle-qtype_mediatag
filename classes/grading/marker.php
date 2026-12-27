@@ -66,8 +66,8 @@ final class marker {
      */
     public function to_array(): array {
         return [
-            'start' => round($this->start, 2),
-            'end' => round($this->end, 2),
+            'start' => round($this->start, 3),
+            'end' => round($this->end, 3),
             'tag' => $this->tag,
             'note' => $this->note,
         ];

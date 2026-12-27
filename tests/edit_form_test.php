@@ -64,6 +64,8 @@ final class edit_form_test extends \advanced_testcase {
         $id = (int)reset($importer->questionids);
         $DB->set_field('qtype_mediatag_tags', 'colorhex', '#009E73', ['questionid' => $id, 'tagno' => 2]);
         $DB->set_field('qtype_mediatag_tags', 'icon', 'star', ['questionid' => $id, 'tagno' => 2]);
+        $spans = array_keys($DB->get_records('qtype_mediatag_spans', ['questionid' => $id], 'id'));
+        $DB->update_record('qtype_mediatag_spans', ['id' => $spans[0], 'startsec' => 14.123, 'endsec' => 3719.87]);
         // Another plugin may have loaded, and so cached, the question when it was created.
         \question_bank::notify_question_edited($id);
 
@@ -82,6 +84,11 @@ final class edit_form_test extends \advanced_testcase {
         $this->assertSame('0', $value('spanscoring[2]')['spanweight[2]']);
         $this->assertSame(['#009E73'], $value('tagrow[1]')['tagcolour[1]']);
         $this->assertSame(['star'], $value('tagrow[1]')['tagicon[1]']);
+        // Times keep all digits, because they are saved again.
+        $this->assertSame('00:14.123', $value('spantiming[0]')['spanstart[0]']);
+        $this->assertSame('1:01:59.87', $value('spantiming[0]')['spanend[0]']);
+        $this->assertSame(14.123, \qtype_mediatag\local\timeutil::parse('00:14.123'));
+        $this->assertMatchesRegularExpression('/^\d\d:\d\d\.\d$/', $value('spantiming[1]')['spanstart[1]']);
         // Blank rows still get their defaults.
         $this->assertSame('1', $value('spanscoring[3]')['spanweight[3]']);
         $this->assertSame(['#0072B2'], $value('tagrow[0]')['tagcolour[0]']);

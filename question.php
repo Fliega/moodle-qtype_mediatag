@@ -215,7 +215,8 @@ class qtype_mediatag_question extends question_graded_automatically {
             $text .= ' ' . get_string('summarytag', 'qtype_mediatag', $this->tags[$marker->tag]->label);
         }
         if ($withnote && $marker->note !== '') {
-            $text .= ' ' . get_string('summarynote', 'qtype_mediatag', shorten_text($marker->note, 80));
+            $short = \core_text::strlen($marker->note) > 80 ? \core_text::substr($marker->note, 0, 77) . '...' : $marker->note;
+            $text .= ' ' . get_string('summarynote', 'qtype_mediatag', $short);
         }
         return $text;
     }
@@ -272,6 +273,28 @@ class qtype_mediatag_question extends question_graded_automatically {
             }
         }
         return '';
+    }
+
+    #[\Override]
+    public function validate_can_regrade_with_other_version(question_definition $otherversion): ?string {
+        $message = parent::validate_can_regrade_with_other_version($otherversion);
+        if ($message !== null) {
+            return $message;
+        }
+        if ($this->config->mode !== $otherversion->config->mode) {
+            return get_string('regradeissuemode', 'qtype_mediatag');
+        }
+        if ($this->uses_tags()) {
+            // Markers hold the number of their tag, so a tag may be renamed or added, but not moved.
+            $labels = array_map(fn($tag): string => $tag->label, $this->tags);
+            foreach ($otherversion->tags as $number => $tag) {
+                $found = array_search($tag->label, $labels, true);
+                if ($found !== false && $found !== $number) {
+                    return get_string('regradeissuetags', 'qtype_mediatag');
+                }
+            }
+        }
+        return null;
     }
 
     #[\Override]

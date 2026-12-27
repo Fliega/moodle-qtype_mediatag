@@ -13,12 +13,14 @@ Feature: Manage tag presets for media annotation questions
       | Preset name | Phonetics & more |
       | taglabel[0] | Stress           |
       | taglabel[1] | Pause            |
+      | tagicon[1]  | Star             |
     And I press "Save changes"
     Then I should see "Tag preset \"Phonetics & more\" saved."
     And I should see "Stress" in the "Phonetics & more" "table_row"
     And I should see "Pause" in the "Phonetics & more" "table_row"
     And I click on "Edit" "link" in the "Phonetics & more" "table_row"
     And the field "taglabel[0]" matches value "Stress"
+    And the field "tagicon[1]" matches value "Star"
     And I set the field "Preset name" to "Phonetics"
     And I press "Save changes"
     And I should see "Tag preset \"Phonetics\" saved."

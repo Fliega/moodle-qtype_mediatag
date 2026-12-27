@@ -48,6 +48,21 @@ final class timeutil {
     }
 
     /**
+     * Format seconds for a field that is saved again: like format(), but with all stored digits.
+     *
+     * @param float $seconds Time in seconds.
+     * @return string
+     */
+    public static function format_exact(float $seconds): string {
+        $thousandths = (int)round(max(0.0, $seconds) * 1000);
+        if ($thousandths % 100 === 0) {
+            return self::format($seconds);
+        }
+        $whole = preg_replace('/\.0$/', '', self::format(intdiv($thousandths, 1000)));
+        return $whole . rtrim(sprintf('.%03d', $thousandths % 1000), '0');
+    }
+
+    /**
      * Parse a timestamp typed by a person.
      *
      * Accepts plain seconds ("75.5", also with a decimal comma), MM:SS(.d) and H:MM:SS(.d).

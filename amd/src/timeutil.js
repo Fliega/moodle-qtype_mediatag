@@ -22,6 +22,9 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+/** @type {Number} Shortest range in seconds. */
+export const MINLENGTH = 0.1;
+
 /**
  * Limit a number to a range.
  *

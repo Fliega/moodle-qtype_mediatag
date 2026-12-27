@@ -112,8 +112,8 @@ final class response_parser {
             [$start, $end] = [$end, $start];
         }
         return [
-            'start' => round($start, 2),
-            'end' => round($end, 2),
+            'start' => round($start, 3),
+            'end' => round($end, 3),
             'tag' => $this->parse_tag($entry['tag'] ?? null),
             'note' => $this->parse_note($entry['note'] ?? null),
         ];
@@ -135,6 +135,8 @@ final class response_parser {
     /**
      * Clean a submitted note; notes are only kept in critique mode.
      *
+     * A note is plain text: it is kept as written, also "p<0.05", and escaped wherever it is shown.
+     *
      * @param mixed $note Submitted value.
      * @return string
      */
@@ -142,7 +144,7 @@ final class response_parser {
         if ($this->mode !== config::MODE_RANGE_CRITIQUE || !is_string($note)) {
             return '';
         }
-        return \core_text::substr(trim(clean_param($note, PARAM_TEXT)), 0, self::MAXNOTELENGTH);
+        return \core_text::substr(trim(clean_param($note, PARAM_RAW)), 0, self::MAXNOTELENGTH);
     }
 
     /**

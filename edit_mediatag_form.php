@@ -443,7 +443,7 @@ class qtype_mediatag_edit_form extends question_edit_form {
             'spangrace' => ['type' => PARAM_RAW_TRIMMED, 'default' => '0'],
             'spantag' => ['type' => PARAM_INT],
             'spanweight' => ['type' => PARAM_RAW_TRIMMED, 'default' => '1'],
-            'spanfeedback' => ['type' => PARAM_TEXT],
+            'spanfeedback' => ['type' => PARAM_RAW_TRIMMED],
             'spantiming' => ['helpbutton' => ['spantiming', 'qtype_mediatag']],
         ];
         $existing = count($this->question->options->spans ?? []);
@@ -568,8 +568,8 @@ class qtype_mediatag_edit_form extends question_edit_form {
             $start = (float)$record->startsec;
             $end = (float)$record->endsec;
             $question->spantype[$i] = $record->spantype;
-            $question->spanstart[$i] = timeutil::format($start);
-            $question->spanend[$i] = ($point && $end === $start) ? '' : timeutil::format($end);
+            $question->spanstart[$i] = timeutil::format_exact($start);
+            $question->spanend[$i] = ($point && $end === $start) ? '' : timeutil::format_exact($end);
             $question->spangrace[$i] = format_float((float)$record->gracebuffer, -1);
             $question->spantag[$i] = (int)$record->tagno;
             $question->spanweight[$i] = format_float((float)$record->weight, -1);

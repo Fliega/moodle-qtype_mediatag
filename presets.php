@@ -123,7 +123,7 @@ echo $OUTPUT->heading($title);
 echo html_writer::tag(
     'p',
     get_string('presetsintro', 'qtype_mediatag', preset_manager::context_name($context)),
-    ['class' => 'text-body-secondary']
+    ['class' => 'qmtag-presetsintro text-body-secondary']
 );
 echo html_writer::div(
     $OUTPUT->single_button(
