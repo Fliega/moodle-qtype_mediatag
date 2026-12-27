@@ -453,3 +453,11 @@
         scroll-behavior: smooth;
     }
 }
+
+/*
+ * Classes of Bootstrap 5 that Moodle 4.5 does not have. Later versions define them with more weight, so nothing changes there.
+ */
+
+p.qmtag-presetsintro {
+    color: var(--bs-secondary-color, rgba(29, 33, 37, 0.75));
+}

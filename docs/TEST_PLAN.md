@@ -67,6 +67,8 @@ Cases marked (automatic) are also covered by a unit or browser test. Try them by
   frame.
 - [ ] TP-10 Open an attempt with 768 pixels width. The question is as wide as the others, the page does not scroll
   sideways.
+- [ ] TP-68 On Moodle 4.5, open an attempt, a review, the form and the page for tag presets with 390 and with 1366
+  pixels width. They look the same as on Moodle 5.3, apart from the colours and spaces of the site itself.
 - [ ] TP-11 Look at the browser console on the attempt, the review and the form. No errors of the plugin.
 
 ## Answering, as a student

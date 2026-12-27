@@ -22,6 +22,7 @@ All notable changes to this plugin are documented here.
   14.123 seconds moved to 14.1. The form shows all digits now.
 - Fixed: on tablets and narrow windows, the table of markers made the question wider than the others, and on tablets
   wider than the page. The table scrolls in its own frame now.
+- Fixed: on Moodle 4.5, the introduction on the page for tag presets was black instead of grey.
 
 ## 1.0.1
 
