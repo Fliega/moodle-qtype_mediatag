@@ -10,7 +10,7 @@ Audio and video question type for Moodle quizzes: students mark moments or time 
 
 ## Description
 
-`Question type` `question/type/mediatag`
+`Question type [question/type/mediatag]`
 
 Press play, and mark the second at which it happens. In this Moodle question type, students tag moments in an audio or video recording. For languages, music, nursing, sport or traffic; no other plugin is needed.
 
