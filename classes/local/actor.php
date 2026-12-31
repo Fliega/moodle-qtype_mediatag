@@ -22,7 +22,7 @@ namespace qtype_mediatag\local;
  * Who to record as the author of a change.
  *
  * @package    qtype_mediatag
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

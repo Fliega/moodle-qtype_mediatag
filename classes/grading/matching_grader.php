@@ -28,7 +28,7 @@ namespace qtype_mediatag\grading;
  * clamp((sum(W_i * score_i * M_tag,i) - N_fp * P_fp * avg(W)) / sum(W), 0, 1).
  *
  * @package    qtype_mediatag
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

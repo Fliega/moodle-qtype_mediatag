@@ -30,7 +30,7 @@ require_once($CFG->dirroot . '/question/type/mediatag/edit_mediatag_form.php');
  * Tests for tag presets in the question editor and the defaults kept for new questions.
  *
  * @package    qtype_mediatag
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \qtype_mediatag

@@ -24,7 +24,7 @@ namespace qtype_mediatag\local;
  * The JavaScript module qtype_mediatag/timeutil mirrors these rules.
  *
  * @package    qtype_mediatag
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

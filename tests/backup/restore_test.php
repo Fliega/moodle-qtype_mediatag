@@ -33,7 +33,7 @@ require_once($CFG->dirroot . '/question/format/xml/format.php');
  * Tests for backup and restore of media annotation questions inside a quiz.
  *
  * @package    qtype_mediatag
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \backup_qtype_mediatag_plugin

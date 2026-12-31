@@ -29,7 +29,7 @@ use qtype_mediatag\local\response_parser;
  * The question as students see it: player, timeline and either the marking tools or the review tracks.
  *
  * @package    qtype_mediatag
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

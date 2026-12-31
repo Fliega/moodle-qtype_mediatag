@@ -59,13 +59,13 @@ MP4 (H.264) and WebM play in all current browsers.
 
 <br>
 
-| What | How much (version 1.0.2) |
+| What | How much (version 1.0.3; the rows marked * were measured with 1.0.2) |
 |---|---|
-| Unit tests | 116 tests with 694 checks, Moodle 4.5 (PostgreSQL) and 5.3 (PostgreSQL, MariaDB) |
-| Browser tests | 8 scenarios with 129 steps in Chrome on 5.3 |
-| Trial | 300 students, 9 questions of all modes, two quizzes with about 300 attempts each, with regrading, backup and restore |
-| Update | from 1.0.1 with 298 attempts per quiz: no mark changed |
-| Security | presets, forms, reports and manual grading opened with different roles; broken, invented and very large answers |
+| Unit tests | 116 tests with 694 checks, Moodle 5.3 (PostgreSQL, MariaDB) and 4.5 (PostgreSQL) |
+| Browser tests | 8 scenarios with 129 steps in Firefox on Moodle 5.3; in Chrome with version 1.0.2 |
+| Trial * | 300 students, 9 questions of all modes, two quizzes with about 300 attempts each, with regrading, backup and restore |
+| Update * | from 1.0.1 with 298 attempts per quiz: no mark changed |
+| Security * | presets, forms, reports and manual grading opened with different roles; broken, invented and very large answers |
 
 Not tested: Safari, video files longer than a minute, screen readers in this version, and more than 300 students at the same
 moment. The [test plan](docs/TEST_PLAN.md) shows how to try it on your own site.

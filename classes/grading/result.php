@@ -22,7 +22,7 @@ namespace qtype_mediatag\grading;
  * Result of grading one response: the fraction plus the per-target and per-marker details.
  *
  * @package    qtype_mediatag
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

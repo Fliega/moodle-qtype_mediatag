@@ -28,7 +28,7 @@ use qtype_mediatag\local\actor;
  * mapped on restore. The preset name is free text and is therefore not stored in the event.
  *
  * @package    qtype_mediatag
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

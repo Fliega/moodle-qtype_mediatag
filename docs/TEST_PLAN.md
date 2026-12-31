@@ -93,6 +93,7 @@ Cases marked (automatic) are also covered by a unit or browser test. Try them by
 - [ ] TP-30 Leave the page and return, then reload. All markers and observations are there.
 - [ ] TP-31 Quiz "several tries": one right and one wrong marker, *Check*, *Try again*. The markers can be changed.
   (automatic)
+- [ ] TP-69 Question with observations at 1366 pixels: all columns of the marker table are visible without scrolling, up to the buttons for playing and deleting.
 
 ## Review, review options and grading
 
