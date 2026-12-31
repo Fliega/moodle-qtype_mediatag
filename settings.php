@@ -20,7 +20,7 @@
  * Defaults apply to new questions only; saved questions keep their own values.
  *
  * @package    qtype_mediatag
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

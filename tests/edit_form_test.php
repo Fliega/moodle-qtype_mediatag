@@ -30,7 +30,7 @@ require_once($CFG->dirroot . '/question/format/xml/format.php');
  * Tests that the editing form shows the stored values of a question.
  *
  * @package    qtype_mediatag
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \qtype_mediatag_edit_form

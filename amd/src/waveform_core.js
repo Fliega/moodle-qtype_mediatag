@@ -19,7 +19,7 @@
  * Only the question editor decodes media. Students get the stored peaks, so opening a question stays light.
  *
  * @module     qtype_mediatag/waveform_core
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

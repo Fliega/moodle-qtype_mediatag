@@ -17,7 +17,7 @@
  * Small DOM helpers shared by the player, the editor and the review screen.
  *
  * @module     qtype_mediatag/dom
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

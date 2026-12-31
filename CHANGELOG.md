@@ -2,6 +2,10 @@
 
 All notable changes to this plugin are documented here.
 
+## 1.0.3
+
+- Fixed: the column *Observation* was cut off in a quiz at the usual width. The whole table fits now.
+
 ## 1.0.2
 
 - Fixed: observations of students were cut at a "<", as in "Rate <90 per minute", in the review and the

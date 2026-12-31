@@ -31,7 +31,7 @@ use qtype_mediatag\local\schema_reconciler;
  * Tests for the tag presets.
  *
  * @package    qtype_mediatag
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \qtype_mediatag\local\preset_manager

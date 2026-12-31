@@ -348,6 +348,24 @@
     min-width: 12rem;
 }
 
+/* With observations, everything has to fit beside the text field in the width of a quiz page. */
+.que.mediatag .qmtag-withnotes .qmtag-timeinput {
+    width: 5.75rem;
+}
+
+.que.mediatag .qmtag-withnotes select {
+    max-width: 8rem;
+}
+
+.qmtag-withnotes textarea {
+    min-width: 8.5rem;
+}
+
+.qmtag-withnotes .qmtag-rowactions > .btn {
+    display: block;
+    margin: 0 0 0.25rem;
+}
+
 .qmtag-table .qmtag-note {
     white-space: pre-wrap;
 }

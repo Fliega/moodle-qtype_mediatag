@@ -19,7 +19,7 @@
  * The markers live in this module. Every change updates the timeline, the table and the hidden response field.
  *
  * @module     qtype_mediatag/student_mediatag
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
