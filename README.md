@@ -1,204 +1,80 @@
-# Media annotation question type for Moodle
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.svg"><img src="docs/images/hero-light.svg" width="100%" alt="Media annotation, a Moodle question type. A waveform with four time windows of the teacher and four tags of the student. One is right, one half a second late, one has the wrong tag, one marks nothing, and one event was missed: 1.85 of 4 points."></picture>
 
-A question type for timing and spotting tasks in audio and video. Students play a recording, mark the moments or time
-ranges in which events happen, tag each one and, if asked, write an observation.
+<p align="center">
+<a href="https://github.com/Fliega/moodle-qtype_mediatag/releases"><img src="docs/images/button-download.svg" width="124" alt="Download"></a>
+<a href="docs/reference.md#grading"><img src="docs/images/button-marking.svg" width="178" alt="All ways of marking"></a>
+</p>
 
-[![CI](https://github.com/Fliega/moodle-qtype_mediatag/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Fliega/moodle-qtype_mediatag/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/Fliega/moodle-qtype_mediatag?include_prereleases&label=release)](https://github.com/Fliega/moodle-qtype_mediatag/releases)
-![Moodle 4.5 to 5.3](https://img.shields.io/badge/Moodle-4.5%20to%205.3-f98012)
-[![License: GPL v3 or later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
+A learner reads a text aloud, and your students have to hear what goes wrong. They play the recording, mark each moment and say
+what it was. You marked the same recording before, and Moodle compares the two. In the example above, in seconds:
 
-[Features](#features) · [Grading](#grading) · [Compatibility](#compatibility) · [Quality](#quality) · [Installation](#installation) ·
-[Changelog](CHANGELOG.md) · [Support](SUPPORT.md)
+| Event | Teacher | Student | Credit |
+|---|---|---|---|
+| Vowel | 3 to 5 | 3.2 to 5.1, *Vowel* | **1.0** Both ends are within the 0.3 s allowed for reaction time. |
+| Stress | 8 to 10 | 8.5 to 10.5, *Stress* | **0.6** They share 1.5 of 2.5 seconds. |
+| Vowel | 14 to 16 | 14.1 to 16, *Stress* | **0.5** Right place, wrong tag. |
+| Linking | 20 to 22 | | **0** Missed. |
+| | | 17.4 to 18.4 | **- 0.25** Nothing happened there. |
 
-![Student player with the waveform, two tagged markers and the marker table](docs/screenshots/player.svg)
+That is 1.85 of 4, or 46%. You can change every one of these numbers, or simply ask for K of N events.
 
-## Overview
+It works with audio and video, for example a chord change, a patient interview, a lesson, a foul, or a hazard in traffic.
+Students mark ranges or single points, and can add a written observation that you mark by hand.
 
-Media annotation assesses whether students notice events in a recording and place them correctly in time. Moodle grades
-the markers on the server against the target events of the teacher, with allowances for reaction time and partial credit.
-Written observations can be graded by the teacher in addition.
+<details>
+<summary><b>Making the key</b>: press I and O while you listen</summary>
 
-Typical uses are language learning (pronunciation or grammar errors), music theory (chord changes), clinical interviews
-and OSCE reviews, classroom observation in teacher education, sports officiating, hazard perception and film analysis.
+<br>
 
-## Features
+I and O set the start and the end of an event, the keys 1 to 9 choose the tag, and the edges can be dragged. Sets of tags such
+as *Phonetic errors* can be kept for the site or a course category. Add WebVTT captions if you want an interactive transcript.
 
-### Tasks and grading
+</details>
 
-- Four interaction modes: range and tag, point events, ranges without tags, and annotate, tag and critique
-- Four grading methods: temporal overlap (t-IoU), point proximity, K of N, and hybrid automatic and teacher grading
-- Grace buffers and weights per event, and partial credit for the right moment with the wrong tag
-- Penalty for stray markers, and distractor events with their own feedback
+<details>
+<summary><b>How often may they listen?</b> You decide, but only the browser enforces it.</summary>
 
-### Player
+<br>
 
-- Timeline with waveform and draggable markers, and a table for typing exact times
-- Interactive transcript from WebVTT captions, if enabled in the question
-- Playback limits: number of plays, locked playback speed, and no skipping ahead during the first play
-- Review with the markers of the student and the answer key on two tracks. Selecting a marker or event plays that part of
-  the recording.
+You can limit the number of plays, lock the speed and forbid skipping ahead during the first play. None of this stops somebody
+from downloading the file or recording the sound.
 
-### Authoring
+</details>
 
-- Play-and-mark editor for setting events while listening
-- Tag presets for the site and for course categories
-- Media and captions stored with the question, included in course backups and Moodle XML import and export
+<details>
+<summary><b>Good to know</b>: large files, observations marked by hand, no app</summary>
 
-## Screenshots
+<br>
 
-The images are drawings of the interface, not screen captures.
+Files above 50 MB are shown without a waveform unless you raise the limit. If observations are marked by hand, students see
+your comment and mark, but no automatic feedback, as with essays. The Moodle app shows these questions as not supported. MP3,
+MP4 (H.264) and WebM play in all current browsers.
 
-**Review with the student track and the answer key**
-
-![Review with the student track and the answer key](docs/screenshots/review.svg)
-
-**Play-and-mark editor**
-
-![Play-and-mark editor above the event rows](docs/screenshots/editor.svg)
-
-## Compatibility
-
-| | |
-| --- | --- |
-| Component | `qtype_mediatag` |
-| Install path | `question/type/mediatag` |
-| Moodle | 4.5 LTS to 5.3 LTS |
-| PHP | 8.1 or later, as required by the Moodle release |
-| Databases | PostgreSQL and MariaDB (tested) |
-| Release | 1.0.2 (stable) |
-| Dependencies | None |
-
-The browser has to support the format of the uploaded recording. MP3, MP4 (H.264) and WebM play in all current browsers.
+</details>
 
 ## Quality
 
-| What | How much, version 1.0.2 |
-| --- | --- |
-| Unit tests | 116 tests with 694 checks, on Moodle 4.5 (PostgreSQL) and 5.3 (PostgreSQL, MariaDB) |
-| Browser tests | 8 scenarios with 129 steps in Chrome on Moodle 5.3 |
-| Trial with realistic data | 300 students, 9 questions of all modes, two quizzes with about 300 attempts each: marks, reports, regrading, backup and two restores, copy, course reset and deletion of personal data |
-| Update | Update from 1.0.1 with 298 attempts per quiz: marks and texts compared before and after, no mark changed, only cut observations became whole |
-| Security | Tag presets, editing forms, reports and manual grading opened with different roles; broken, invented and very large answers sent to the site |
+<details>
+<summary>116 unit tests, and a trial with 300 students and about 600 attempts. Not tried on Safari or with videos over a minute.</summary>
 
-Not tested: Safari, video files longer than a minute, screen readers in this version, and more than 300 students at the
-same moment. The figures do not replace a trial on your own site. The [test
-plan](https://github.com/Fliega/moodle-qtype_mediatag/blob/main/docs/TEST_PLAN.md) describes all cases, the test data
-and the measured times.
+<br>
 
-## Installation
+| What | How much (version 1.0.2) |
+|---|---|
+| Unit tests | 116 tests with 694 checks, Moodle 4.5 (PostgreSQL) and 5.3 (PostgreSQL, MariaDB) |
+| Browser tests | 8 scenarios with 129 steps in Chrome on 5.3 |
+| Trial | 300 students, 9 questions of all modes, two quizzes with about 300 attempts each, with regrading, backup and restore |
+| Update | from 1.0.1 with 298 attempts per quiz: no mark changed |
+| Security | presets, forms, reports and manual grading opened with different roles; broken, invented and very large answers |
 
-1. Download the ZIP file from the [releases page](https://github.com/Fliega/moodle-qtype_mediatag/releases) and upload it
-   under *Site administration > Plugins > Install plugins*. Alternatively, copy the plugin to `question/type/mediatag`
-   (`public/question/type/mediatag` in Moodle 5.1 and later).
-2. Open *Site administration > Notifications* and complete the installation.
-3. Optional: adjust the defaults for new questions, see [Configuration](#configuration).
+Not tested: Safari, video files longer than a minute, screen readers in this version, and more than 300 students at the same
+moment. The [test plan](docs/TEST_PLAN.md) shows how to try it on your own site.
 
-To uninstall the plugin, delete all media annotation questions and then use *Site administration > Plugins > Plugins
-overview*. The question type can be disabled without uninstalling it under *Site administration > Plugins > Question
-types > Manage question types*.
+</details>
 
-## Configuration
+**Install** on Moodle 4.5 to 5.3: upload the ZIP under *Site administration > Plugins > Install plugins*, or copy it to
+`question/type/mediatag` (from Moodle 5.1 `public/question/type/mediatag`).
 
-*Site administration > Plugins > Question types > Media annotation*. Existing questions keep their own values.
+---
 
-| Setting | Default | Purpose |
-| --- | --- | --- |
-| Minimum overlap for a match | 0.5 | Smallest temporal overlap at which a range counts as a match |
-| Credit with a wrong tag | 0.5 | Share of the credit for the right place with the wrong tag |
-| False-positive penalty | 0.25 | Cost of a marker that matches no target, as a share of the average target weight |
-| Full-credit window | 1 second | Distance within which a point earns full credit |
-| Zero-credit window | 3 seconds | Distance from which a point earns nothing |
-| Maximum markers | 20 | Largest number of markers per response (up to 100) |
-| Largest file decoded for the waveform | 50 MB | Larger files are shown without a waveform. 0 turns decoding off. |
-
-## Usage
-
-### Writing a question
-
-The author uploads the recording and, optionally, WebVTT captions. The play-and-mark editor appears above the event rows.
-While the recording plays, I and O mark the start and end of an event, its edges can be dragged, and the keys 1 to 9
-choose the expected tag. The editor fills in the media length and draws the waveform once, so the browsers of students
-do not decode the recording.
-
-### Answering a question
-
-Students mark events on the timeline below the player: *Set start* and *Set end* for ranges, *Drop a pin here* for
-points. Markers can be dragged on the timeline or typed in the table (MM:SS.d or seconds). The following shortcuts apply
-while the focus is in the player:
-
-| Key | Action |
-| --- | --- |
-| K | Play or pause |
-| J / L | Back or forward 1 second |
-| , / . | Back or forward 0.1 seconds |
-| I / O | Set the start and the end (I drops a pin in point mode) |
-| R | Play the selected marker |
-| 1 to 9 | Choose a tag for the selected marker |
-| Delete | Delete the selected marker |
-
-### Tag presets
-
-Tag presets are reusable tag sets, for example *Phonetic errors* or *Clinical communication*. Site presets are managed
-under *Site administration > Plugins > Question types > Media annotation tag presets (site)*, category presets in the
-*More* menu of the category (*Media annotation tag presets*). In the question editor, teachers copy the tags of a preset
-into the question or save the tags of the question as a new preset. Presets are copies: changing or deleting one never
-changes existing questions. Presets of a deleted category are removed with it.
-
-## Grading
-
-| Method | Modes | Score per event |
-| --- | --- | --- |
-| Temporal overlap (t-IoU) | Ranges | Overlap divided by union, after boundaries within the grace buffer of the event snap to it. Below the minimum overlap, the marker does not count. Optionally, every match earns full credit. |
-| Point proximity | Points | Full credit inside the full-credit window, falling linearly to nothing at the zero-credit window. The grace buffer of the event is added to both. |
-| K of N | All | Full marks once K events are identified with the right tag, otherwise identified / K. Each stray marker takes off the false-positive penalty / K. |
-| Hybrid | Critique | t-IoU for placement and tags, scaled by the automatic share, as a suggested mark. The teacher adds the mark for the observations. |
-
-Markers and events are paired one to one, best fit first. Except for K of N, the question mark is
-`(sum of weight x score x tag factor - stray markers x penalty x average weight) / sum of weights`, kept between 0 and 1.
-The tag factor is 1 for the right tag and the wrong-tag credit otherwise. Markers on distractors count as stray markers.
-
-## Capabilities
-
-| Capability | Default roles | Purpose |
-| --- | --- | --- |
-| `qtype/mediatag:managepresets` | Manager | Manage the tag presets of the site or a course category |
-
-The plugin has no web services.
-
-## Security and privacy
-
-- Responses are stored by the Moodle question engine and covered by its privacy provider.
-- The plugin stores who last changed each tag preset, and the defaults a teacher last used for new questions (user
-  preferences). Both are exported on request. Because presets are shared, deleting the data of a user keeps the preset
-  and removes the link to the user.
-- Captions of an audio question are not sent to students when the interactive transcript is turned off.
-
-## Backup and restore
-
-Backups contain the options, tags, events, media, captions, feedback and hints. Student attempts keep their markers and
-play counts. Restoring into the same site reuses shared questions that have not changed.
-
-## Accessibility
-
-The player and the marker table work with the keyboard, and changes are announced to screen readers. Tags use a
-colour-blind safe palette and carry a shape and a number in addition to the colour.
-
-## Known limitations
-
-- The browser enforces the playback limits. They cannot stop someone from downloading the file or recording the sound.
-- With hybrid grading, the manual grading behaviour of Moodle hides all automatic feedback from students, as for essays.
-  Students see the comment and mark of the teacher.
-- The Moodle app shows these questions as not supported.
-
-## Support and contributing
-
-- Questions, bug reports and feature requests: [SUPPORT.md](SUPPORT.md)
-- Security problems: [SECURITY.md](SECURITY.md)
-- Development and pull requests: [CONTRIBUTING.md](CONTRIBUTING.md)
-- Version history: [CHANGELOG.md](CHANGELOG.md)
-
-## License
-
-Copyright 2026 [Fliega](https://github.com/Fliega). Licensed under the [GNU General Public License v3 or later](LICENSE).
-Provided without warranty; use at your own risk.
+[Reference](docs/reference.md) | [Changes](CHANGELOG.md) | [Help](SUPPORT.md) | [Security](SECURITY.md) | [Contribute](CONTRIBUTING.md) | [GPL v3 or later](LICENSE), by [Fliega](http://fliega.com), no warranty
