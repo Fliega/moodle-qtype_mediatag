@@ -140,7 +140,7 @@ final class palette {
         return [
             'no' => (int)$tag->no,
             // Templates and scripts escape the label.
-            'label' => format_string((string)$tag->label, true, ['escape' => false]),
+            'label' => plain_text::format((string)$tag->label),
             'colour' => (string)$tag->colour,
             'textcolour' => self::text_colour((string)$tag->colour),
             'iconpath' => self::ICON_PATHS[$tag->icon] ?? self::ICON_PATHS['circle'],

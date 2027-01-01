@@ -408,10 +408,15 @@ class Editor {
      * @param {Number} row Row.
      * @param {Number} start Start in seconds.
      * @param {Number} end End in seconds.
+     * @param {?String} edge 'start' or 'end' to write only this one.
      */
-    write(row, start, end) {
-        this.field('spanstart', row).value = format(start);
-        this.field('spanend', row).value = this.point && end <= start ? '' : format(end);
+    write(row, start, end, edge = null) {
+        if (edge !== 'end') {
+            this.field('spanstart', row).value = format(start);
+        }
+        if (edge !== 'start') {
+            this.field('spanend', row).value = this.point && end <= start ? '' : format(end);
+        }
         markFormAsDirty(this.form);
     }
 
@@ -445,7 +450,10 @@ class Editor {
         const point = this.point && event.end <= event.start;
         const start = edge === 'start' ? time : event.start;
         const end = edge === 'end' ? time : event.end;
-        this.write(row, start, point ? time : end);
+        // Only what was moved: the other end may be more exact than the tenths of a second of the timeline.
+        if (time !== event[edge]) {
+            this.write(row, start, point ? time : end, point ? null : edge);
+        }
         this.drawTimeline();
         if (final) {
             announce(this.root, this.label(this.read(row)));

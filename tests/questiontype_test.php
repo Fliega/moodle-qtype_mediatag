@@ -183,8 +183,10 @@ final class questiontype_test extends \advanced_testcase {
     public function test_tag_labels_are_cleaned(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
-        $data = $this->create('range', ['taglabel' => ['Hesitation<img src=x>', '<b>Stress</b> & tone']]);
-        $this->assertSame(['Hesitation', 'Stress & tone'], array_column(array_values($data->options->tags), 'label'));
+        $labels = ['Hesitation<img src=x>', '<b>Stress</b> & tone', 'Significant (p<0.05) & n>30'];
+        $data = $this->create('range', ['taglabel' => $labels]);
+        $labels = array_column(array_values($data->options->tags), 'label');
+        $this->assertSame(['Hesitation', 'Stress & tone', 'Significant (p<0.05) & n>30'], $labels);
     }
 
     /**
@@ -272,5 +274,50 @@ final class questiontype_test extends \advanced_testcase {
 
         $other = ['@' => ['type' => 'multichoice']];
         $this->assertFalse(question_bank::get_qtype('mediatag')->import_from_xml($other, null, $importer));
+    }
+
+    /**
+     * A file can be edited by hand: numbers that no column holds are bounded instead of ending in a database error.
+     */
+    public function test_numbers_too_large_for_the_database(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $data = $this->create('point', [
+            'mediaduration' => '1e999',
+            'strictwindow' => '1e30',
+            'maxwindow' => '100000',
+            'kofnrequired' => '99999999999',
+            'maxplays' => '1e999',
+            'spanstart' => ['99999999999999999999:00:00'],
+            'spanend' => ['99999999999999999999:00:00'],
+            'spangrace' => ['1e999'],
+            'spanweight' => ['123456789'],
+        ]);
+        $this->assertEquals(999999999, $data->options->mediaduration);
+        $this->assertEquals(99999, $data->options->strictwindow);
+        $this->assertEquals(99999, $data->options->maxwindow);
+        $this->assertEquals(9999, $data->options->kofnrequired);
+        $this->assertEquals(20, $data->options->maxplays);
+        $span = reset($data->options->spans);
+        $this->assertEquals([999999999, 999999999, 99999, 99999], [
+            $span->startsec, $span->endsec, $span->gracebuffer, $span->weight,
+        ]);
+    }
+
+    /**
+     * Control characters, pasted from another program, must not make the exported file unreadable.
+     */
+    public function test_xml_with_control_characters(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $data = $this->create('range', [
+            'taglabel' => ["Hesi\x0Btation", 'Stress & tone: p<0.05'],
+            'spanfeedback' => ["Too\x07 fast when p<0.05", '', ''],
+        ]);
+        $xml = (new \qformat_xml())->writequestion($data);
+        $xmldata = class_exists(\core\xml_parser::class) ? (new \core\xml_parser())->parse($xml) : xmlize($xml);
+        $imported = (new \qformat_xml())->try_importing_using_qtypes($xmldata['question'], null, null, 'mediatag');
+        $this->assertSame(['Hesitation', 'Stress & tone: p<0.05'], $imported->taglabel);
+        $this->assertSame('Too fast when p<0.05', $imported->spanfeedback[0]);
     }
 }

@@ -192,4 +192,19 @@ final class preset_manager_test extends \advanced_testcase {
             $dbman->drop_table(new \xmldb_table($legacy));
         }
     }
+
+    /**
+     * Names and labels are stored as typed, without tags, and a label of tags alone does not count.
+     */
+    public function test_signs_in_names(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $system = \core\context\system::instance();
+        $id = preset_manager::create($system, ' Trends with p<0.05 <b>& more</b> ', [['label' => 'n<30'], ['label' => '<b></b>']]);
+        $preset = preset_manager::list_for_context($system)[$id];
+        $this->assertSame('Trends with p<0.05 & more', $preset->name);
+        $this->assertSame(['n<30'], array_column($preset->tags, 'label'));
+        $this->expectException(\invalid_parameter_exception::class);
+        preset_manager::create($system, '<i></i>', [['label' => 'A']]);
+    }
 }

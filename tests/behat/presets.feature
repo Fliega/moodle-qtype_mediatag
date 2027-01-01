@@ -36,3 +36,36 @@ Feature: Manage tag presets for media annotation questions
     And I press "Save changes"
     Then I should see "Required"
     And I should not see "saved."
+
+  @javascript
+  Scenario: A category manager is back at the same preset after a long break, and sees only the own category
+    Given the following "categories" exist:
+      | name            | category | idnumber |
+      | Arts & Sciences | 0        | ARTS     |
+    And the following "users" exist:
+      | username         | firstname | lastname   |
+      | marybrindlewood  | Mary      | Brindlewood |
+    And the following "role assigns" exist:
+      | user            | role    | contextlevel | reference |
+      | marybrindlewood | manager | Category     | ARTS      |
+    And I am on the "ARTS" "category" page logged in as "marybrindlewood"
+    And I navigate to "Media annotation tag presets" in current page administration
+    And I should see "Presets stored for Arts & Sciences"
+    And I press "Add tag preset"
+    And I set the field "Preset name" to "Trends with p<0.05 & more"
+    And I set the field "taglabel[0]" to "Rate <90"
+    And I press "Save changes"
+    And I should see "Tag preset \"Trends with p<0.05 & more\" saved."
+    And I should see "Rate <90" in the "Trends with p<0.05 & more" "table_row"
+    And I click on "Edit" "link" in the "Trends with p<0.05 & more" "table_row"
+    And I open a tab named "other" on the "Homepage" page
+    And I log out
+    And I close all opened windows
+    When I set the field "Preset name" to "Too late"
+    And I press "Save changes"
+    And I set the field "Username" to "marybrindlewood"
+    And I set the field "Password" to "marybrindlewood"
+    And I press "Log in"
+    Then the field "Preset name" matches value "Trends with p<0.05 & more"
+    And the field "taglabel[0]" matches value "Rate <90"
+    And I should see "Arts & Sciences" in the "#page-header" "css_element"

@@ -19,6 +19,7 @@ declare(strict_types=1);
 namespace qtype_mediatag\form;
 
 use qtype_mediatag\local\palette;
+use qtype_mediatag\local\plain_text;
 use qtype_mediatag\local\preset_manager;
 
 defined('MOODLE_INTERNAL') || die();
@@ -51,7 +52,7 @@ class preset_form extends \moodleform {
         $mform->setType('action', PARAM_ALPHA);
 
         $mform->addElement('text', 'name', get_string('presetname', 'qtype_mediatag'), ['size' => 40]);
-        $mform->setType('name', PARAM_TEXT);
+        $mform->setType('name', PARAM_RAW_TRIMMED);
         $mform->addRule('name', null, 'required', null, 'client');
         $mform->addRule(
             'name',
@@ -72,7 +73,7 @@ class preset_form extends \moodleform {
         ];
         $repeated = [$mform->createElement('group', 'tagrow', get_string('tagno', 'qtype_mediatag', '{no}'), $group, ' ', false)];
         $options = [
-            'taglabel' => ['type' => PARAM_TEXT],
+            'taglabel' => ['type' => PARAM_RAW_TRIMMED],
             'tagcolour' => ['type' => PARAM_TEXT],
             'tagicon' => ['type' => PARAM_ALPHA],
         ];
@@ -97,20 +98,20 @@ class preset_form extends \moodleform {
     #[\Override]
     public function validation($data, $files) {
         $errors = parent::validation($data, $files);
-        if (trim((string)($data['name'] ?? '')) === '') {
+        if (trim(plain_text::clean((string)($data['name'] ?? ''))) === '') {
             $errors['name'] = get_string('required');
         }
         $seen = [];
         $first = null;
         foreach ($data['taglabel'] ?? [] as $i => $label) {
-            $label = trim((string)$label);
+            $label = trim(plain_text::clean((string)$label));
             if ($label === '') {
                 continue;
             }
             $first ??= $i;
             $key = \core_text::strtolower($label);
             if (isset($seen[$key])) {
-                $errors["tagrow[$i]"] = get_string('errorduplicatetag', 'qtype_mediatag', $label);
+                $errors["tagrow[$i]"] = get_string('errorduplicatetag', 'qtype_mediatag', s($label));
             }
             $seen[$key] = true;
         }

@@ -124,4 +124,70 @@ final class edit_form_test extends \advanced_testcase {
         $this->assertStringContainsString(s($label), $html);
         $this->assertStringContainsString('Stress &amp; tone', $html);
     }
+
+    /**
+     * Form of a stored question.
+     *
+     * @param array $options Columns of the options to change first.
+     * @return \qtype_mediatag_edit_form
+     */
+    private function stored_question_form(array $options = []): \qtype_mediatag_edit_form {
+        global $DB, $PAGE;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $PAGE->set_url('/question/bank/editquestion/question.php');
+        $course = $this->getDataGenerator()->create_course();
+        $quiz = $this->getDataGenerator()->create_module('quiz', ['course' => $course->id]);
+        $context = \core\context\module::instance((int)$quiz->cmid);
+        $generator = $this->getDataGenerator()->get_plugin_generator('core_question');
+        $category = $generator->create_question_category(['contextid' => $context->id]);
+        $id = (int)$generator->create_question('mediatag', 'point', ['category' => $category->id])->id;
+        foreach ($options as $name => $value) {
+            $DB->set_field('qtype_mediatag_options', $name, $value, ['questionid' => $id]);
+        }
+        \question_bank::notify_question_edited($id);
+        $question = \question_bank::load_question_data($id);
+        $question->formoptions = (object)['canedit' => true, 'canmove' => true, 'cansaveasnew' => true, 'repeatelements' => true];
+        $question->beingcopied = false;
+        $contexts = new \core_question\local\bank\question_edit_contexts($context);
+        $form = new \qtype_mediatag_edit_form(new \moodle_url('/'), $question, $category, $contexts);
+        $form->set_data($question);
+        return $form;
+    }
+
+    /**
+     * Percentages are shown as they were typed, not as 7.000000000000001.
+     */
+    public function test_percentages(): void {
+        $form = $this->stored_question_form(['fppenalty' => 0.07, 'tagpartial' => 0.333, 'autoweight' => 0.29]);
+        $mform = (new \ReflectionProperty($form, '_form'))->getValue($form);
+        $this->assertSame('7', $mform->getElementValue('fppenaltypercent'));
+        $this->assertSame('33.3', $mform->getElementValue('tagpartialpercent'));
+        $this->assertSame('29', $mform->getElementValue('autoweightpercent'));
+    }
+
+    /**
+     * Numbers that the database cannot hold are named at their field.
+     */
+    public function test_large_numbers(): void {
+        $form = $this->stored_question_form();
+        $data = [
+            'interactionmode' => 'point_spot', 'gradingmethod' => 'proximity', 'mediaduration' => '60', 'maxmarkers' => 20,
+            'tiouthresholdpercent' => '50', 'tagpartialpercent' => '50', 'fppenaltypercent' => '25', 'autoweightpercent' => '70',
+            'strictwindow' => '0,5', 'maxwindow' => '1,5', 'taglabel' => ['Whistle'], 'spantype' => ['target'],
+            'spanstart' => ['5,25'], 'spanend' => [''], 'spangrace' => ['0,5'], 'spantag' => [1], 'spanweight' => ['1,5'],
+            'category' => '1,1', 'name' => 'Whistle', 'questiontext' => ['text' => 'x'], 'defaultmark' => 1,
+        ];
+        $wrong = fn(array $changes): array => array_keys(array_diff_key(
+            $form->validation($changes + $data, []),
+            ['media' => 1, 'category' => 1]
+        ));
+        $this->assertSame([], $wrong([]));
+        $this->assertSame(['mediaduration'], $wrong(['mediaduration' => '1e12']));
+        $this->assertSame(['strictwindow'], $wrong(['strictwindow' => '100000', 'maxwindow' => '200000']));
+        $this->assertSame(['maxwindow'], $wrong(['maxwindow' => '1e999']));
+        $this->assertSame(['spantiming[0]'], $wrong(['spangrace' => ['123456']]));
+        $this->assertSame(['spanscoring[0]'], $wrong(['spanweight' => ['123456']]));
+        $this->assertSame(['tagrow[1]'], $wrong(['taglabel' => ['p<0.05', 'P<0.05'], 'spantag' => [1]]));
+    }
 }

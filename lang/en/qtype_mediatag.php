@@ -78,6 +78,7 @@ $string['errorpercent'] = 'Enter a percentage between {$a->min} and {$a->max}.';
 $string['errorpresetnotags'] = 'Add at least one tag with a label.';
 $string['errorsettingnumber'] = 'Enter a number between {$a->min} and {$a->max}.';
 $string['errorstart'] = 'Enter the start as MM:SS.d or as seconds.';
+$string['errortoolarge'] = 'Enter a number up to {$a}.';
 $string['errortoomanytags'] = 'A question can have at most {$a} tags.';
 $string['errorunknowntag'] = 'Tag {$a} has no label. Choose another tag or give tag {$a} a label.';
 $string['errorweight'] = 'The weight of a target must be more than 0.';
