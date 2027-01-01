@@ -124,4 +124,21 @@ final class walkthrough_test extends \qbehaviour_walkthrough_test_base {
         $this->check_current_state(question_state::$gaveup);
         $this->check_current_mark(null);
     }
+
+    /**
+     * The history names every step, also one without markers: played only, and everything deleted again.
+     */
+    public function test_history(): void {
+        $this->start_attempt_at_question(test_question_maker::make_question('mediatag', 'range'), 'deferredfeedback', 2);
+        $this->process_submission(['markers' => '', 'plays' => 1]);
+        $this->process_submission(['markers' => helper::markers([[14.5, 19.5, 1]]), 'plays' => 1]);
+        $this->process_submission(['markers' => '', 'plays' => 1]);
+        $attempt = $this->get_question_attempt();
+        $actions = array_map([$attempt, 'summarise_action'], iterator_to_array($attempt->get_step_iterator(), false));
+        $this->assertCount(4, $actions);
+        $this->assertSame('Saved: 00:14.5–00:19.5 [Hesitation]', $actions[2]);
+        $this->assertStringNotContainsString('{$a}', implode(' ', $actions));
+        $this->finish();
+        $this->check_current_state(question_state::$gaveup);
+    }
 }

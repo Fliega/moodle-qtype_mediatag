@@ -24,11 +24,13 @@
  */
 
 use qtype_mediatag\form\preset_form;
+use qtype_mediatag\local\plain_text;
 use qtype_mediatag\local\preset_manager;
 
 require(__DIR__ . '/../../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
+require_login();
 $systemcontext = context_system::instance();
 $contextid = optional_param('contextid', $systemcontext->id, PARAM_INT);
 $action = optional_param('action', '', PARAM_ALPHA);
@@ -42,7 +44,6 @@ $title = get_string('presets', 'qtype_mediatag');
 if ((int)$context->contextlevel === CONTEXT_SYSTEM) {
     admin_externalpage_setup('qtype_mediatag_presets', '', ['contextid' => $context->id], $baseurl);
 } else {
-    require_login();
     require_capability(preset_manager::CAPABILITY, $context);
     $PAGE->set_context($context);
     $PAGE->set_url($baseurl);
@@ -68,14 +69,14 @@ if ($action === 'delete' && $preset) {
         preset_manager::delete($preset->id);
         redirect(
             $baseurl,
-            get_string('presetdeleted', 'qtype_mediatag', format_string($preset->name)),
+            get_string('presetdeleted', 'qtype_mediatag', s(plain_text::format($preset->name))),
             null,
             \core\output\notification::NOTIFY_SUCCESS
         );
     }
     echo $OUTPUT->header();
     echo $OUTPUT->confirm(
-        get_string('presetdeleteconfirm', 'qtype_mediatag', format_string($preset->name)),
+        get_string('presetdeleteconfirm', 'qtype_mediatag', s(plain_text::format($preset->name))),
         new moodle_url($baseurl, ['action' => 'delete', 'id' => $preset->id, 'confirm' => 1, 'sesskey' => sesskey()]),
         $baseurl
     );
@@ -85,7 +86,8 @@ if ($action === 'delete' && $preset) {
 
 if ($action === 'edit') {
     $formurl = new moodle_url($baseurl, ['action' => 'edit', 'id' => $id]);
-    $form = new preset_form($formurl, ['tagcount' => $preset ? count($preset->tags) : 0]);
+    // As a text: the form drops the parameters of a moodle_url, and after a new login the page would open the list of the site.
+    $form = new preset_form($formurl->out(false), ['tagcount' => $preset ? count($preset->tags) : 0]);
     if ($preset) {
         $form->set_preset($preset);
     } else {
@@ -103,13 +105,13 @@ if ($action === 'edit') {
         }
         redirect(
             $baseurl,
-            get_string('presetsaved', 'qtype_mediatag', format_string($data->name)),
+            get_string('presetsaved', 'qtype_mediatag', s(plain_text::format(plain_text::clean($data->name)))),
             null,
             \core\output\notification::NOTIFY_SUCCESS
         );
     }
     echo $OUTPUT->header();
-    echo $OUTPUT->heading($preset ? get_string('preseteditname', 'qtype_mediatag', format_string($preset->name))
+    echo $OUTPUT->heading($preset ? get_string('preseteditname', 'qtype_mediatag', s(plain_text::format($preset->name)))
         : get_string('presetadd', 'qtype_mediatag'));
     $form->display();
     echo $OUTPUT->footer();
@@ -163,7 +165,7 @@ if (!$presets) {
             new pix_icon('t/delete', get_string('delete'))
         );
         $table->data[] = [
-            format_string($item->name, true, ['context' => $context]),
+            s(plain_text::format($item->name, ['context' => $context])),
             implode('', $badges),
             userdate((int)$item->timemodified, get_string('strftimedatetimeshort', 'core_langconfig')),
             $actions,

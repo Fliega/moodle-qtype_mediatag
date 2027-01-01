@@ -2,6 +2,20 @@
 
 All notable changes to this plugin are documented here.
 
+## 1.0.4
+
+- Labels of tags and names of presets keep signs such as "p<0.05". Before, the rest of the text was cut off when they were
+  saved. Texts that were cut have to be entered again.
+- After a long break, *Save changes* on a tag preset leads back to this preset after the login. Before, people ended at an
+  error message, or at the presets of the site.
+- Editing form: dragging one end of an event no longer rounds the exact time of the other end, and a click on a handle
+  changes nothing.
+- Editing form: percentages are shown as they were typed, 7 instead of 7.000000000000001.
+- Editing form and import: numbers too large for the database are named or limited instead of ending in a database error.
+- Tags and feedback with control characters no longer prevent the import of an exported question.
+- Very long answers, for example 100 markers with long observations in Chinese or Cyrillic, were not read and counted as empty.
+- The response history names steps without markers. Before, it showed "Saved: {$a}".
+
 ## 1.0.3
 
 - Fixed: the column *Observation* was cut off in a quiz at the usual width. The whole table fits now.

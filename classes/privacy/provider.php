@@ -25,6 +25,7 @@ use core_privacy\local\request\contextlist;
 use core_privacy\local\request\transform;
 use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
+use qtype_mediatag\local\plain_text;
 use qtype_mediatag\local\preset_manager;
 
 /**
@@ -106,7 +107,7 @@ class provider implements
             $presets = [];
             foreach ($records as $record) {
                 $presets[] = (object)[
-                    'name' => format_string($record->name, true, ['context' => $context]),
+                    'name' => plain_text::format($record->name, ['context' => $context]),
                     'timecreated' => transform::datetime((int)$record->timecreated),
                     'timemodified' => transform::datetime((int)$record->timemodified),
                 ];

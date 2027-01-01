@@ -248,7 +248,7 @@ final class preset_manager {
     public static function tags_from_form(\stdClass $data): array {
         $tags = [];
         foreach ($data->taglabel ?? [] as $row => $label) {
-            $label = trim((string)$label);
+            $label = trim(plain_text::clean((string)$label));
             if ($label === '') {
                 continue;
             }
@@ -271,7 +271,7 @@ final class preset_manager {
         $clean = [];
         foreach ($tags as $tag) {
             $tag = (object)$tag;
-            $label = \core_text::substr(trim(clean_param((string)($tag->label ?? ''), PARAM_TEXT)), 0, 255);
+            $label = \core_text::substr(trim(plain_text::clean((string)($tag->label ?? ''))), 0, 255);
             if ($label === '' || count($clean) >= palette::MAXTAGS) {
                 continue;
             }
@@ -358,7 +358,7 @@ final class preset_manager {
      * @throws \invalid_parameter_exception When the name is empty.
      */
     private static function clean_name(string $name): string {
-        $name = \core_text::substr(trim(clean_param($name, PARAM_TEXT)), 0, self::MAXNAMELENGTH);
+        $name = \core_text::substr(trim(plain_text::clean($name)), 0, self::MAXNAMELENGTH);
         if ($name === '') {
             throw new \invalid_parameter_exception('Preset name must not be empty');
         }

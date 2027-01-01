@@ -38,7 +38,7 @@ final class response_parser {
     public const MAXNOTELENGTH = 2000;
 
     /** @var int Largest accepted JSON payload, in bytes (well above 100 markers with full notes). */
-    public const MAXPAYLOAD = 262144;
+    public const MAXPAYLOAD = 1048576;
 
     /**
      * Constructor.

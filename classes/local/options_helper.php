@@ -41,6 +41,15 @@ final class options_helper {
     /** @var int Peaks stored for the waveform. */
     public const WAVEFORM_POINTS = 1000;
 
+    /** @var float Largest position in a recording that the database can hold. */
+    public const MAXSECONDS = 999999999.0;
+
+    /** @var float Largest window, grace buffer or weight that the database can hold. */
+    public const MAXVALUE = 99999.0;
+
+    /** @var int Largest number of required events that the database can hold. */
+    public const MAXREQUIRED = 9999;
+
     /**
      * Option values for a new question, using the site defaults.
      *
@@ -112,25 +121,25 @@ final class options_helper {
     public static function clean(array $values): array {
         $values = array_merge(self::defaults(), array_intersect_key($values, self::defaults()));
         [$mode, $method] = self::mode_and_method((string)$values['interactionmode'], (string)$values['gradingmethod']);
-        $strict = max(0.0, self::number($values['strictwindow']));
+        $strict = self::bounded($values['strictwindow'], self::MAXVALUE);
 
         return [
             'mediatype' => $values['mediatype'] === 'video' ? 'video' : 'audio',
             'interactionmode' => $mode,
             'gradingmethod' => $method,
-            'mediaduration' => round(max(0.0, self::number($values['mediaduration'])), 3),
-            'maxplays' => (int)min(self::MAXPLAYS_LIMIT, max(0, (int)self::number($values['maxplays']))),
+            'mediaduration' => self::bounded($values['mediaduration'], self::MAXSECONDS),
+            'maxplays' => (int)self::bounded($values['maxplays'], self::MAXPLAYS_LIMIT),
             'lockspeed' => empty($values['lockspeed']) ? 0 : 1,
             'noseekahead' => empty($values['noseekahead']) ? 0 : 1,
             'showwaveform' => empty($values['showwaveform']) ? 0 : 1,
             'showtranscript' => empty($values['showtranscript']) ? 0 : 1,
-            'maxmarkers' => (int)min(self::MAXMARKERS_LIMIT, max(1, (int)self::number($values['maxmarkers']))),
+            'maxmarkers' => max(1, (int)self::bounded($values['maxmarkers'], self::MAXMARKERS_LIMIT)),
             'requirenotes' => (int)(!empty($values['requirenotes']) && $mode === config::MODE_RANGE_CRITIQUE),
             'tiouthreshold' => self::fraction($values['tiouthreshold'], 0.01),
             'tiouscoring' => $values['tiouscoring'] === config::SCORING_FULL ? config::SCORING_FULL : config::SCORING_PROPORTIONAL,
-            'strictwindow' => round($strict, 3),
-            'maxwindow' => round(max($strict, self::number($values['maxwindow'])), 3),
-            'kofnrequired' => max(0, (int)self::number($values['kofnrequired'])),
+            'strictwindow' => $strict,
+            'maxwindow' => max($strict, self::bounded($values['maxwindow'], self::MAXVALUE)),
+            'kofnrequired' => (int)self::bounded($values['kofnrequired'], self::MAXREQUIRED),
             'tagpartial' => self::fraction($values['tagpartial']),
             'fppenalty' => self::fraction($values['fppenalty']),
             'autoweight' => self::fraction($values['autoweight']),
@@ -160,6 +169,17 @@ final class options_helper {
     public static function number($value): float {
         $value = str_replace(',', '.', trim((string)$value));
         return is_numeric($value) ? (float)$value : 0.0;
+    }
+
+    /**
+     * Read a number that fits into its database column. Imported files can hold any number, also "1e999".
+     *
+     * @param mixed $value Value.
+     * @param float $max Largest value.
+     * @return float Between 0 and the largest value, with three places.
+     */
+    public static function bounded($value, float $max): float {
+        return round(min($max, max(0.0, self::number($value))), 3);
     }
 
     /**

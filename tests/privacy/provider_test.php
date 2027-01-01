@@ -49,7 +49,7 @@ final class provider_test extends provider_testcase {
         $context = \core\context\coursecat::instance((int)$category->id);
 
         $this->setUser($author);
-        $id = preset_manager::create($context, 'Phonetics', [['label' => 'Stress']]);
+        $id = preset_manager::create($context, 'Phonetics, p<0.05 & more', [['label' => 'Stress']]);
         $this->setUser($other);
         preset_manager::create($context, 'Other', [['label' => 'Pause']]);
 
@@ -64,7 +64,7 @@ final class provider_test extends provider_testcase {
         provider::export_user_data($approved);
         $data = writer::with_context($context)->get_data([get_string('privacy:path:presets', 'qtype_mediatag')]);
         $this->assertCount(1, $data->presets);
-        $this->assertSame('Phonetics', $data->presets[0]->name);
+        $this->assertSame('Phonetics, p<0.05 & more', $data->presets[0]->name);
 
         provider::delete_data_for_user($approved);
         $this->assertEquals(0, $DB->get_field(preset_manager::TABLE, 'usermodified', ['id' => $id]));

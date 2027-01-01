@@ -89,7 +89,7 @@ class restore_qtype_mediatag_plugin extends restore_qtype_plugin {
         $this->insert_once('qtype_mediatag_tags', (object)[
             'questionid' => $questionid,
             'tagno' => $tagno,
-            'label' => core_text::substr(clean_param((string)($data['label'] ?? ''), PARAM_TEXT), 0, 255),
+            'label' => core_text::substr(plain_text::clean((string)($data['label'] ?? '')), 0, 255),
             'colorhex' => palette::clean_colour((string)($data['colorhex'] ?? ''), $tagno),
             'icon' => palette::clean_icon((string)($data['icon'] ?? ''), $tagno),
         ], ['questionid', 'tagno'], (int)$data['id']);
@@ -107,17 +107,18 @@ class restore_qtype_mediatag_plugin extends restore_qtype_plugin {
             return;
         }
         $type = ($data['spantype'] ?? '') === span::TYPE_DISTRACTOR ? span::TYPE_DISTRACTOR : span::TYPE_TARGET;
-        $start = $this->seconds($data['startsec'] ?? 0);
-        $end = $this->seconds($data['endsec'] ?? $start);
+        $start = options_helper::bounded($data['startsec'] ?? 0, options_helper::MAXSECONDS);
+        $end = options_helper::bounded($data['endsec'] ?? $start, options_helper::MAXSECONDS);
         $this->insert_once('qtype_mediatag_spans', (object)[
             'questionid' => $questionid,
             'spanno' => $spanno,
             'spantype' => $type,
             'startsec' => min($start, $end),
             'endsec' => max($start, $end),
-            'gracebuffer' => $this->seconds($data['gracebuffer'] ?? 0),
+            'gracebuffer' => options_helper::bounded($data['gracebuffer'] ?? 0, options_helper::MAXVALUE),
             'tagno' => min(palette::MAXTAGS, max(0, (int)($data['tagno'] ?? 0))),
-            'weight' => $type === span::TYPE_TARGET ? max(0.001, $this->seconds($data['weight'] ?? 1)) : 0,
+            'weight' => $type === span::TYPE_TARGET
+                ? max(0.001, options_helper::bounded($data['weight'] ?? 1, options_helper::MAXVALUE)) : 0,
             'feedback' => plain_text::clean((string)($data['feedback'] ?? '')),
         ], ['questionid', 'spanno'], (int)$data['id']);
     }
@@ -130,16 +131,6 @@ class restore_qtype_mediatag_plugin extends restore_qtype_plugin {
     private function created_question_id(): int {
         $created = $this->get_mappingid('question_created', $this->get_old_parentid('question'));
         return $created ? (int)$this->get_new_parentid('question') : 0;
-    }
-
-    /**
-     * Read a non-negative number with three decimals.
-     *
-     * @param mixed $value Backup value.
-     * @return float
-     */
-    private function seconds($value): float {
-        return round(max(0.0, options_helper::number($value)), 3);
     }
 
     /**

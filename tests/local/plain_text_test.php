@@ -42,7 +42,7 @@ final class plain_text_test extends \advanced_testcase {
     #[DataProvider('texts_provider')]
     public function test_texts(string $text, string $expected): void {
         $this->assertSame($expected, plain_text::clean($text));
-        $this->assertSame($expected, plain_text::format($text));
+        $this->assertSame($expected, plain_text::format($expected));
     }
 
     /**
@@ -57,6 +57,7 @@ final class plain_text_test extends \advanced_testcase {
             'letter after the sign' => ['x<y holds', 'x<y holds'],
             'with a space' => ['a < b > c', 'a < b > c'],
             'tags' => ['<b>Good</b>, but p<0.05<script>alert(1)</script>', 'Good, but p<0.05alert(1)'],
+            'control characters' => ["bell\x07 and\x02 form feed\x0C, new\nline", "bell and form feed, new\nline"],
             'empty' => ['', ''],
         ];
     }

@@ -192,7 +192,8 @@ class qtype_mediatag_question extends question_graded_automatically {
     public function summarise_response(array $response) {
         $markers = $this->parse_markers($response);
         if (!$markers) {
-            return null;
+            // The history of the attempt prints an unfilled placeholder when a saved step has no summary at all.
+            return $response ? '' : null;
         }
         $parts = [];
         foreach ($markers as $marker) {

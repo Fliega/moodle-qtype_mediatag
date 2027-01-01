@@ -55,14 +55,15 @@ MP4 (H.264) and WebM play in all current browsers.
 ## Quality
 
 <details>
-<summary>116 unit tests, and a trial with 300 students and about 600 attempts. Not tried on Safari or with videos over a minute.</summary>
+<summary>124 unit tests, and a trial with 300 students and about 600 attempts. Not tried on Safari or with videos over a minute.</summary>
 
 <br>
 
-| What | How much (version 1.0.3; the rows marked * were measured with 1.0.2) |
+| What | How much (version 1.0.4; the rows marked * were measured with 1.0.2) |
 |---|---|
-| Unit tests | 116 tests with 694 checks, Moodle 5.3 (PostgreSQL, MariaDB) and 4.5 (PostgreSQL) |
-| Browser tests | 8 scenarios with 129 steps in Firefox on Moodle 5.3; in Chrome with version 1.0.2 |
+| Unit tests | 124 tests with 723 checks, Moodle 4.5 and 5.3, each with PostgreSQL and MariaDB |
+| Browser tests | 10 scenarios with 187 steps in Chrome on Moodle 4.5 and 5.3; in Firefox with version 1.0.3 |
+| JavaScript tests | 31 tests in Node.js 22: marking, the editor of the teacher, slow and failed answers |
 | Trial * | 300 students, 9 questions of all modes, two quizzes with about 300 attempts each, with regrading, backup and restore |
 | Update * | from 1.0.1 with 298 attempts per quiz: no mark changed |
 | Security * | presets, forms, reports and manual grading opened with different roles; broken, invented and very large answers |

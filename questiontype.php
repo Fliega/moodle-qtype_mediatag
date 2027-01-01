@@ -200,7 +200,7 @@ class qtype_mediatag extends question_type {
         $tagno = 0;
         foreach ($question->taglabel ?? [] as $row => $label) {
             // Imported questions do not pass the cleaning of the form.
-            $label = trim(clean_param((string)$label, PARAM_TEXT));
+            $label = trim(plain_text::clean((string)$label));
             if ($label === '' || $tagno >= palette::MAXTAGS) {
                 continue;
             }
@@ -293,13 +293,13 @@ class qtype_mediatag extends question_type {
         $type = ($question->spantype[$row] ?? span::TYPE_TARGET) === span::TYPE_DISTRACTOR
             ? span::TYPE_DISTRACTOR : span::TYPE_TARGET;
         $weight = $type === span::TYPE_TARGET
-            ? max(0.001, round(options_helper::number($question->spanweight[$row] ?? 1), 3)) : 0;
+            ? max(0.001, options_helper::bounded($question->spanweight[$row] ?? 1, options_helper::MAXVALUE)) : 0;
         return (object)[
             'questionid' => $question->id,
             'spantype' => $type,
-            'startsec' => round(min($start, $end), 3),
-            'endsec' => round(max($start, $end), 3),
-            'gracebuffer' => max(0.0, round(options_helper::number($question->spangrace[$row] ?? 0), 3)),
+            'startsec' => options_helper::bounded(min($start, $end), options_helper::MAXSECONDS),
+            'endsec' => options_helper::bounded(max($start, $end), options_helper::MAXSECONDS),
+            'gracebuffer' => options_helper::bounded($question->spangrace[$row] ?? 0, options_helper::MAXVALUE),
             'tagno' => $tagmap[(int)($question->spantag[$row] ?? 0)] ?? 0,
             'weight' => $weight,
             'feedback' => plain_text::clean(trim((string)($question->spanfeedback[$row] ?? ''))),

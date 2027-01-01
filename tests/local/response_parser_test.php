@@ -133,4 +133,19 @@ final class response_parser_test extends \basic_testcase {
         ));
         $this->assertStringContainsString('Café', $json);
     }
+
+    /**
+     * The longest answer that the page allows is kept as a whole, also with letters that need several bytes.
+     */
+    public function test_longest_answer(): void {
+        $note = str_repeat('発', response_parser::MAXNOTELENGTH);
+        $entries = [];
+        for ($i = 0; $i < \qtype_mediatag\local\options_helper::MAXMARKERS_LIMIT; $i++) {
+            $entries[] = ['start' => $i / 10, 'end' => $i / 10 + 0.1, 'tag' => 0, 'note' => $note];
+        }
+        $parser = new response_parser(config::MODE_RANGE_CRITIQUE, [], 100, 60);
+        $markers = $parser->parse(json_encode($entries, JSON_UNESCAPED_UNICODE));
+        $this->assertCount(100, $markers);
+        $this->assertSame($note, $markers[100]->note);
+    }
 }

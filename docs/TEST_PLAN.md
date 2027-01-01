@@ -47,6 +47,7 @@ course afterwards to remove everything except the people.
 | Unit tests | `vendor/bin/phpunit --testsuite qtype_mediatag_testsuite` | no failures, no deprecations |
 | One test | `vendor/bin/phpunit --filter test_right_answer_of_precise_events` | no failures |
 | Browser tests | `php admin/tool/behat/cli/run.php --tags=@qtype_mediatag` | all scenarios pass |
+| JavaScript tests, in the folder of the plugin, Node.js 22.15 or later | `node --test 'tests/js/*.test.mjs'` | `fail 0` |
 | Style | `moodle-plugin-ci phpcs --max-warnings 0 question/type/mediatag` | no output |
 | JavaScript and styles | `npx grunt amd stylelint` in the plugin | no changes in `amd/build` |
 
@@ -93,6 +94,14 @@ Cases marked (automatic) are also covered by a unit or browser test. Try them by
 - [ ] TP-30 Leave the page and return, then reload. All markers and observations are there.
 - [ ] TP-31 Quiz "several tries": one right and one wrong marker, *Check*, *Try again*. The markers can be changed.
   (automatic)
+- [ ] TP-33 A quiz page with questions 5 and 2: place a pin in the one, a range in the other, next page, back, delete the pin,
+  next page, back. Each question has only its own markers, and the deleted pin stays away. (automatic)
+- [ ] TP-34 Question 1 after all plays are used: open the attempt in another browser. There are no plays left there either.
+  (automatic)
+- [ ] TP-35 Block the address of the recording in the browser tools and reload. A message names the problem, markers made
+  before are still in the table. (automatic)
+- [ ] TP-36 Type "14,5" as a start and "30" as a start behind the end. The first is 00:14.5, the second is refused with a
+  message. (automatic)
 - [ ] TP-69 Question with observations at 1366 pixels: all columns of the marker table are visible without scrolling, up to the buttons for playing and deleting.
 
 ## Review, review options and grading
@@ -105,6 +114,8 @@ Cases marked (automatic) are also covered by a unit or browser test. Try them by
   caption file. (automatic)
 - [ ] TP-44 *Manual grading*, question 9: the suggested mark for placement and tags is shown. Enter 0.7 and a comment.
   The attempt has both.
+- [ ] TP-46 Play without marking, next page, back, mark, next page, back, delete the marker, submit. The response history
+  lists every step without a placeholder such as `{$a}`. (automatic)
 - [ ] TP-45 As `...tutor`, *Manual grading* offers only answers of the own group. As `...nogroup`, nothing.
 
 ## Authoring, as a teacher
@@ -117,6 +128,16 @@ Cases marked (automatic) are also covered by a unit or browser test. Try them by
   keeps its tags. (automatic)
 - [ ] TP-56 Edit a preset with own colours and icons, change only its name, save and open it again. Colours and icons are
   the same. (automatic)
+- [ ] TP-58 Use "Significant (p<0.05) & n>30" as a tag and "Trends with p<0.05" as the name of a preset. Both are complete in
+  the form, the attempt, the review and the list of presets. (automatic)
+- [ ] TP-59 As manager of one category only, open a preset of this category, log out in a second tab, press *Save changes* and
+  log in. The same preset is open, unchanged. The presets of the site are refused. (automatic)
+- [ ] TP-70 Event from 00:14.123 to 00:19.877: drag its start on the timeline. The end keeps 00:19.877. A click on a handle
+  changes nothing. (automatic)
+- [ ] TP-71 Weight or grace buffer `123456`, media length `1e12`. The form names the largest number. (automatic)
+- [ ] TP-72 Penalty for wrong markers 7 %: save and open again. The field shows 7. (automatic)
+- [ ] TP-73 Edit an exported XML file: `1e999` as media length, grace buffer and weight. The import gives a question and no
+  database error. (automatic)
 - [ ] TP-57 In the editing form of a question, *Set start* and *Set end* at the same place. No row is filled in.
 - [ ] TP-54 Open the page of the presets as teacher of a course, as student and without a login. Only people with the
   permission to manage presets get it.

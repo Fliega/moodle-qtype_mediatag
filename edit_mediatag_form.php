@@ -27,6 +27,7 @@ use qtype_mediatag\grading\config;
 use qtype_mediatag\grading\span;
 use qtype_mediatag\local\options_helper;
 use qtype_mediatag\local\palette;
+use qtype_mediatag\local\plain_text;
 use qtype_mediatag\local\preset_manager;
 use qtype_mediatag\local\timeutil;
 use qtype_mediatag\output\js_config;
@@ -220,7 +221,7 @@ class qtype_mediatag_edit_form extends question_edit_form {
         $name = $field . 'percent';
         $mform->addElement('text', $name, get_string($field, 'qtype_mediatag'), ['size' => 5]);
         $mform->setType($name, PARAM_RAW_TRIMMED);
-        $mform->setDefault($name, format_float((float)$default * 100, -1));
+        $mform->setDefault($name, format_float(round((float)$default * 100, 1), -1));
         $mform->addHelpButton($name, $field, 'qtype_mediatag');
     }
 
@@ -245,7 +246,7 @@ class qtype_mediatag_edit_form extends question_edit_form {
         ];
         $repeated = [$mform->createElement('group', 'tagrow', get_string('tagno', 'qtype_mediatag', '{no}'), $group, ' ', false)];
         $options = [
-            'taglabel' => ['type' => PARAM_TEXT],
+            'taglabel' => ['type' => PARAM_RAW_TRIMMED],
             'tagcolour' => ['type' => PARAM_TEXT],
             'tagicon' => ['type' => PARAM_ALPHA],
         ];
@@ -277,7 +278,7 @@ class qtype_mediatag_edit_form extends question_edit_form {
         foreach (preset_manager::available_for($this->context) as $preset) {
             // The option group template escapes its label.
             $group = preset_manager::context_name($preset->context, false);
-            $choices[$group][$preset->id] = format_string($preset->name, true, ['context' => $preset->context]);
+            $choices[$group][$preset->id] = s(plain_text::format($preset->name, ['context' => $preset->context]));
         }
         if (!$choices) {
             return;
@@ -313,7 +314,7 @@ class qtype_mediatag_edit_form extends question_edit_form {
             return;
         }
         $mform->addElement('text', 'savepresetname', get_string('presetsaveas', 'qtype_mediatag'), ['size' => 30]);
-        $mform->setType('savepresetname', PARAM_TEXT);
+        $mform->setType('savepresetname', PARAM_RAW_TRIMMED);
         $mform->addHelpButton('savepresetname', 'presetsaveas', 'qtype_mediatag');
         $mform->addElement('select', 'savepresetcontext', get_string('presetsavein', 'qtype_mediatag'), $contexts);
         $mform->setType('savepresetcontext', PARAM_INT);
@@ -533,7 +534,7 @@ class qtype_mediatag_edit_form extends question_edit_form {
         }
         $question->mediaduration = format_float((float)$options->mediaduration, -1);
         foreach (['tiouthreshold', 'tagpartial', 'fppenalty', 'autoweight'] as $field) {
-            $question->{$field . 'percent'} = format_float((float)$options->$field * 100, -1);
+            $question->{$field . 'percent'} = format_float(round((float)$options->$field * 100, 1), -1);
         }
         foreach (['strictwindow', 'maxwindow'] as $field) {
             $question->$field = format_float((float)$options->$field, -1);
@@ -606,7 +607,7 @@ class qtype_mediatag_edit_form extends question_edit_form {
         $tagrows = $this->tag_rows($data);
         $errors += $this->validate_tags($data, $tagrows);
         $errors += $this->validate_spans($data, $tagrows);
-        if (trim((string)($data['savepresetname'] ?? '')) !== '' && !$tagrows) {
+        if (plain_text::clean(trim((string)($data['savepresetname'] ?? ''))) !== '' && !$tagrows) {
             $errors['savepresetname'] = get_string('errorpresetnotags', 'qtype_mediatag');
         }
         return $errors;
@@ -634,6 +635,8 @@ class qtype_mediatag_edit_form extends question_edit_form {
         }
         if ($this->duration($data) <= 0) {
             $errors['mediaduration'] = get_string('errorduration', 'qtype_mediatag');
+        } else if ($this->duration($data) > options_helper::MAXSECONDS) {
+            $errors['mediaduration'] = $this->too_large(options_helper::MAXSECONDS);
         }
         return $errors;
     }
@@ -683,6 +686,10 @@ class qtype_mediatag_edit_form extends question_edit_form {
         if (!is_numeric($strict) || (float)$strict < 0) {
             return ['strictwindow' => get_string('errornonnegative', 'qtype_mediatag')];
         }
+        if (max((float)$strict, (float)$max) > options_helper::MAXVALUE) {
+            $field = (float)$strict > options_helper::MAXVALUE ? 'strictwindow' : 'maxwindow';
+            return [$field => $this->too_large(options_helper::MAXVALUE)];
+        }
         if (!is_numeric($max) || (float)$max < (float)$strict) {
             return ['maxwindow' => get_string('errormaxwindow', 'qtype_mediatag')];
         }
@@ -698,7 +705,7 @@ class qtype_mediatag_edit_form extends question_edit_form {
     protected function tag_rows(array $data): array {
         $rows = [];
         foreach ($data['taglabel'] ?? [] as $i => $label) {
-            $label = trim((string)$label);
+            $label = trim(plain_text::clean((string)$label));
             if ($label !== '') {
                 $rows[(int)$i + 1] = $label;
             }
@@ -780,6 +787,8 @@ class qtype_mediatag_edit_form extends question_edit_form {
         $grace = str_replace(',', '.', trim((string)($data['spangrace'][$i] ?? '0')));
         if ($message === null && $grace !== '' && (!is_numeric($grace) || (float)$grace < 0)) {
             $message = get_string('errorgrace', 'qtype_mediatag');
+        } else if ($message === null && (float)$grace > options_helper::MAXVALUE) {
+            $message = $this->too_large(options_helper::MAXVALUE);
         }
         return $message === null ? [] : ["spantiming[$i]" => $message];
     }
@@ -827,6 +836,9 @@ class qtype_mediatag_edit_form extends question_edit_form {
         if ($target && (!is_numeric($weight) || (float)$weight <= 0)) {
             return ["spanscoring[$i]" => get_string('errorweight', 'qtype_mediatag')];
         }
+        if ($target && (float)$weight > options_helper::MAXVALUE) {
+            return ["spanscoring[$i]" => $this->too_large(options_helper::MAXVALUE)];
+        }
         return [];
     }
 
@@ -838,5 +850,15 @@ class qtype_mediatag_edit_form extends question_edit_form {
      */
     protected function duration(array $data): float {
         return options_helper::number($data['mediaduration'] ?? '');
+    }
+
+    /**
+     * Message for a number that does not fit into its database column.
+     *
+     * @param float $max Largest number.
+     * @return string
+     */
+    protected function too_large(float $max): string {
+        return get_string('errortoolarge', 'qtype_mediatag', (string)(int)$max);
     }
 }
