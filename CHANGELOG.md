@@ -2,6 +2,10 @@
 
 All notable changes to this plugin are documented here.
 
+## 1.0.5
+
+- Every template and stylesheet names its copyright holder and licence, as Moodle asks for. Nothing changes in use.
+
 ## 1.0.4
 
 - Labels of tags and names of presets keep signs such as "p<0.05". Before, the rest of the text was cut off when they were
